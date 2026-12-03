@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup-Buch MTB</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1c2023">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Werkstatt-Notizbuch, sachlich, schnell bedienbar mit dreckigen Händen
+   IDEA: die Setup-Karte, die am Dämpfer hängt – Werte gross, Klicks und psi auf einen Blick
+   PICTURE: die App selbst: Bike-Reiter oben, Setup-Karten darunter
+   COLOUR and TYPE: dunkles Werkstattband, weisse Karten, Signal-Orange als Akzent; Barlow Condensed / Barlow
+   LAYOUT: eine Spalte auf dem Handy, Kartenraster ab 760px, Formulare als Blatt von unten */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#111315);--card:light-dark(#fff,#1b1e21);--ink:light-dark(#16181a,#eceae4);--mut:light-dark(#5d6166,#a3a7ab);--line:light-dark(#dcd9d0,#2f3337);--band:light-dark(#1c2023,#0a0b0c);--acc:#ff5a1f;--acc2:light-dark(#fff0e9,#3a1f14);--mud:light-dark(#7a5c3e,#c9a27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{min-height:38px;padding:0 12px;font-size:15px}
+.btn.dng{color:#d33}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--band);color:#f2f0ea;padding:20px max(4vw,16px) 0}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(32px,6vw,44px);letter-spacing:.01em}
+.top h1 b{color:var(--acc)}
+.top p{margin:2px 0 0;color:#a9adb1;font-size:15px}
+.top .btn{background:transparent;color:#f2f0ea;border-color:#3b4146}
+.tabs{display:flex;gap:6px;overflow-x:auto;max-width:1240px;margin:18px auto 0;padding-bottom:0;scrollbar-width:none}
+.tab{flex:none;min-height:46px;padding:0 16px;border:0;border-radius:10px 10px 0 0;background:#2a2f33;color:#d7d5cf;font:600 17px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tab.add{background:transparent;color:var(--acc);border:1px dashed #4a5056;border-bottom:0}
+</style>
+<header class="top">
+  <div class="row">
+    <div><h1>Setup<b>-</b>Buch</h1><p>Offline-Version · Daten auf diesem Gerät</p></div>
+    <button class="btn sm" data-act="export">Export / Backup</button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Bikes"></nav>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 80px}
+#status{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--acc2);display:none}
+#status.on{display:block}
+.bike{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:18px}
+.bike .ph{width:88px;height:88px;border-radius:14px;background:var(--card) center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut)}
+.bike h2{font-size:clamp(30px,5vw,42px)}
+.bike .spec{margin:4px 0 10px;color:var(--mut)}
+.bike .acts{display:flex;flex-wrap:wrap;gap:8px}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:thin}
+.chip{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.su{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.su.cur{border:2px solid var(--acc)}
+.su.sel{box-shadow:0 0 0 3px var(--mud)}
+.su header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.su h3{font-size:26px}
+.su .meta{font-size:14px;color:var(--mut);margin-top:2px}
+.badge{flex:none;background:var(--acc);color:#fff;border-radius:6px;padding:2px 8px;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.04em}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{font-size:13px;padding:2px 9px;border-radius:999px;background:var(--acc2);color:var(--ink)}
+.key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:10px;overflow:hidden;margin:0}
+.key div{background:var(--bg);padding:8px 8px 6px}
+.key dt{font-size:13px;color:var(--mut)}
+.key dd{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.key dd small{font:500 13px Barlow,sans-serif;color:var(--mut);margin-left:2px}
+.stars{color:var(--acc);letter-spacing:2px;font-size:18px}
+.stars i{color:var(--line);font-style:normal}
+.note{margin:0;font-size:15px;white-space:pre-wrap}
+.su .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center}
+.empty h2{font-size:30px;margin-bottom:6px}
+.empty .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+@media(max-width:600px){.bike{grid-template-columns:1fr}.key{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+  <p id="status" role="status"></p>
+  <section id="cmp"></section>
+  <section id="view"><p class="mut">Lade deine Bikes …</p></section>
+</main>
+
+<style>
+.cmpbox{background:var(--card);border:2px solid var(--mud);border-radius:16px;padding:16px;margin-bottom:20px}
+.cmpbox header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.cmpbox h2{font-size:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th:first-child,td:first-child{color:var(--mut);white-space:nowrap}
+tr.grp td{font:700 18px "Barlow Condensed",sans-serif;color:var(--ink);padding-top:14px}
+tr.diff td:not(:first-child){background:var(--acc2);font-weight:600}
+.ov{position:fixed;inset:0;background:rgb(0 0 0/.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.ov[hidden]{display:none}
+.sheet{background:var(--bg);width:min(680px,100%);max-height:94vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:18px}}
+.sheet>header{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.sheet>header h2{font-size:30px}
+.sheet .body{overflow-y:auto;padding:6px 18px 18px}
+.sheet>footer{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+fieldset{border:0;padding:0;margin:16px 0 0}
+legend{font:700 21px "Barlow Condensed",sans-serif;margin-bottom:8px}
+.fg{display:grid;align-items:end;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.fg .w{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+label .u{font-size:12px}
+input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+textarea{min-height:80px;resize:vertical}
+.starin{display:flex;gap:2px}
+.starin button{width:44px;height:44px;border:0;background:none;font-size:28px;color:var(--line);padding:0}
+.starin button.on{color:var(--acc)}
+.addcat{display:flex;gap:8px;margin-top:8px}
+.addcat input{flex:1}
+.lab{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.pw{display:flex;flex-direction:column;gap:6px}
+.pw select,.pw input{width:100%}
+.num{display:flex;gap:0}
+.num input{flex:1;width:0;text-align:center;border-radius:0;border-inline:0;font-weight:600;color:var(--ink)}
+.num button{flex:none;width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;color:var(--ink)}
+.num button:first-child{border-radius:10px 0 0 10px}.num button:last-child{border-radius:0 10px 10px 0}
+.num button:active{background:var(--acc2)}
+button.link{border:0;background:none;color:var(--acc);font-weight:600;padding:0 0 0 6px;font-size:13px;min-height:0}
+.su .parts{margin:0;font-size:14px;font-weight:500}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:20;max-width:calc(100% - 24px)}
+.toast[hidden]{display:none}
+.toast button{background:none;border:0;color:var(--acc);font-weight:700;min-height:36px}
+</style>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button id="tbtn" hidden>Rückgängig</button></div>
+<input type="file" id="imp" accept="application/json,.json" hidden>
+
+<script>
+{
+const DEF_CATS=['Flowtrail','Bikepark','Technisch/steil','Tour','Enduro-Rennen','Nass/Matsch'];
+const STARTER=['Commencal FRS V3','Polygon Collosus','Specialized Status 160','Flyer E-Bike'];
+/* Katalog: Hersteller → Produkte (p) und Ausführungen (v). Stand Dez. 2026, inkl. gängiger älterer Modelle. */
+const CAT={
+ gabel:{
+  'RockShox':{p:['SID SL','SID','Reba','Recon','35 Gold','Psylo','Pike','Lyrik','ZEB','Domain','Yari','Revelation','BoXXer'],v:['Ultimate','Ultimate Flight Attendant','Select+','Select','Base','Charger 3.2','Charger 3.1','Charger 3','DebonAir+','LinearXL','Coil']},
+  'Fox':{p:['32 Step-Cast','34 SL','34','36 SL','36','38','40'],v:['Factory','Performance Elite','Performance','Rhythm','GRIP X2','GRIP X','GRIP2','GRIP','Live Valve Neo']},
+  'Marzocchi':{p:['Bomber Z2','Bomber Z1','Bomber Z1 Coil','Super Z','Bomber 58','Bomber DJ'],v:['GRIP','RAIL','Air','Coil']},
+  'Öhlins':{p:['RXF34','RXF36','RXF38','DH38'],v:['m.3','m.2','Air','Coil','TTX18']},
+  'Formula':{p:['Selva','Selva S','Selva R','Selva C','Selva V','Belva','Thirty3'],v:['CTS Ventil','Neopos']},
+  'EXT':{p:['Era','Era V2 LT','Vaia'],v:['Air','Coil']},
+  'DVO':{p:['Onyx D1','Onyx SC','Diamond D1','Sapphire','Emerald'],v:['Air','Coil']},
+  'Manitou':{p:['Mezzer Pro','Mattoc Pro','Machete','Circus','Dorado'],v:['Pro','Expert','Comp']},
+  'Cane Creek':{p:['Helm MKII Air','Helm MKII Coil'],v:[]},
+  'Intend':{p:['Edge','Blackline','Hero'],v:[]},
+  'MRP':{p:['Ribbon Air','Ribbon Coil','Raize','Lift'],v:[]},
+  'Push':{p:['Nine One'],v:[]},
+  'SR Suntour':{p:['Durolux','Zeron','Rux','Aion','Axon'],v:['R2C2','RC2','EQ']}
+ },
+ daempfer:{
+  'RockShox':{p:['SIDLuxe','Deluxe','Super Deluxe','Super Deluxe Coil','Vivid','Vivid Coil','Vivid DH','Monarch'],v:['Ultimate','Ultimate Flight Attendant','Select+','Select','Base','RC2T','RCT','LinearXL','DebonAir+']},
+  'Fox':{p:['Float SL','Float','Float X','Float X2','DHX','DHX2'],v:['Factory','Performance Elite','Performance','Live Valve Neo','2-Pos','EVOL']},
+  'Marzocchi':{p:['Bomber Air','Bomber CR'],v:[]},
+  'Öhlins':{p:['TTX1 Air','TTX2 Air','TTX22m.2','TTX22m.3'],v:['m.2','m.3']},
+  'EXT':{p:['Storia','e-Storia','Arma','Aria','Vecta'],v:['V4','V3','LOK','V2']},
+  'Cane Creek':{p:['Kitsuma Air','Kitsuma Coil','DBair IL','DBcoil IL'],v:['Climb Switch']},
+  'DVO':{p:['Topaz','Jade X','Jade'],v:['T3 Air']},
+  'Push':{p:['ElevenSix','SV Eight'],v:[]},
+  'Manitou':{p:['Mara Pro','Mara','McLeod'],v:[]},
+  'Formula':{p:['Mod'],v:[]},
+  'X-Fusion':{p:['O2 Pro','H3C'],v:[]},
+  'SR Suntour':{p:['TriAir','Edge Plus'],v:[]}
+ },
+ reifen:{
+  'Maxxis':{p:['Assegai','Minion DHF','Minion DHR II','High Roller III','High Roller II','Dissector','Aggressor','Forekaster','Rekon','Rekon Race','Ardent','Minion SS','Shorty','Wetscream','Ikon','Crossmark II','Aspen'],v:['EXO MaxxTerra','EXO+ MaxxTerra','EXO+ MaxxGrip','DoubleDown MaxxTerra','DoubleDown MaxxGrip','DH MaxxTerra','DH MaxxGrip','EXO Dual','3C MaxxSpeed']},
+  'Schwalbe':{p:['Magic Mary','Tacky Chan','Albert','Shredda Front','Shredda Rear','Big Betty','Hans Dampf','Eddy Current Front','Eddy Current Rear','Nobby Nic','Wicked Will','Dirty Dan','Romy','Rocket Ron','Racing Ray','Racing Ralph'],v:['Trail Pro Radial','Gravity Pro Radial','Super Trail Soft','Super Gravity Soft','Super Gravity Ultra Soft','Super Downhill Ultra Soft','Gravity','Trail','ADDIX Soft','ADDIX Ultra Soft','ADDIX Speedgrip']},
+  'Continental':{p:['Kryptotal Front','Kryptotal Rear','Xynotal','Argotal','Hydrotal','Trinotal','Magnotal','Dubnital','Cross King','Race King'],v:['Trail Endurance','Trail Soft','Enduro Soft','Enduro SuperSoft','DH SuperSoft','DH Soft']},
+  'Michelin':{p:['Wild Enduro Front','Wild Enduro Rear','Wild Enduro MH','Wild Enduro MS','DH22','DH34','DH Mud','E-Wild Front','E-Wild Rear','Wild AM','Force AM'],v:['Racing Line','Competition Line','Gum-X','Magi-X','Bike Park','Race']},
+  'Specialized':{p:['Butcher','Hillbilly','Eliminator','Cannibal','Purgatory','Ground Control','Fast Trak'],v:['Grid Trail T9','Grid Gravity T9','Grid Trail T7','Grid Gravity T7','Grid DH T9','Control T7']},
+  'Pirelli':{p:['Scorpion Enduro M','Scorpion Enduro S','Scorpion Enduro R','Scorpion Race DH','Scorpion Trail','Scorpion E-MTB'],v:['HardWALL','ProWALL','DualWALL+','SmartGRIP Gravity']},
+  'Vittoria':{p:['Mazza','Martello','Agarro','Mota','Barzo'],v:['Enduro','Trail','DH','4C Graphene']},
+  'e*thirteen':{p:['Grappler','Optimus'],v:['Endurance','Race','Enduro','DH']},
+  'WTB':{p:['Verdict','Vigilante','Judge','Trail Boss'],v:['Tough High Grip','Light High Grip','TriTec']},
+  'Goodyear':{p:['Newton MTF','Newton MTR','Escape'],v:['Enduro','Downhill','Trail']},
+  'Kenda':{p:['Hellkat','Pinner','Nevegal 2'],v:['AGC','ATC']}
+ }
+};
+const WIDTHS=['2.2','2.25','2.3','2.35','2.4','2.5','2.6','2.8'];
+const G=[
+ {k:'gabel',t:'Gabel',f:[{k:'hersteller',l:'Hersteller',t:'h',cat:'gabel'},{k:'modell',l:'Modell',t:'p',h:'hersteller',cat:'gabel'},{k:'version',l:'Ausführung',t:'v',h:'hersteller',cat:'gabel'},{k:'druck',l:'Luftdruck',t:'n',u:'psi',s:1},{k:'sag',l:'Sag',t:'n',u:'%',s:1},{k:'reb',l:'Rebound',t:'n',u:'Klicks',s:1},{k:'lsc',l:'Compression LS',t:'n',u:'Klicks',s:1},{k:'hsc',l:'Compression HS',t:'n',u:'Klicks',s:1},{k:'tokens',l:'Tokens',t:'n',s:1}]},
+ {k:'daempfer',t:'Dämpfer',f:[{k:'hersteller',l:'Hersteller',t:'h',cat:'daempfer'},{k:'modell',l:'Modell',t:'p',h:'hersteller',cat:'daempfer'},{k:'version',l:'Ausführung',t:'v',h:'hersteller',cat:'daempfer'},{k:'druck',l:'Luftdruck',t:'n',u:'psi',s:5},{k:'feder',l:'Feder (Coil)',t:'n',u:'lbs',s:25},{k:'sag',l:'Sag',t:'n',u:'%',s:1},{k:'reb',l:'Rebound',t:'n',u:'Klicks',s:1},{k:'lsc',l:'Compression LS',t:'n',u:'Klicks',s:1},{k:'hsc',l:'Compression HS',t:'n',u:'Klicks',s:1},{k:'tokens',l:'Tokens',t:'n',s:1}]},
+ {k:'reifen',t:'Reifen',f:[{k:'hv',l:'Hersteller vorne',t:'h',cat:'reifen'},{k:'mv',l:'Modell vorne',t:'p',h:'hv',cat:'reifen'},{k:'kv',l:'Karkasse / Mischung vorne',t:'v',h:'hv',cat:'reifen'},{k:'bv',l:'Breite vorne',t:'w'},{k:'pv',l:'Druck vorne',t:'n',u:'bar',s:.05},
+  {k:'hh',l:'Hersteller hinten',t:'h',cat:'reifen',same:1},{k:'mh',l:'Modell hinten',t:'p',h:'hh',cat:'reifen'},{k:'kh',l:'Karkasse / Mischung hinten',t:'v',h:'hh',cat:'reifen'},{k:'bh',l:'Breite hinten',t:'w'},{k:'ph',l:'Druck hinten',t:'n',u:'bar',s:.05},{k:'tl',l:'Tubeless',t:'b'},{k:'ins',l:'Insert',t:'b'}]},
+ {k:'cockpit',t:'Cockpit & Sitzposition',f:[{k:'lenker',l:'Lenkerbreite',t:'n',u:'mm',s:5},{k:'vorbau',l:'Vorbaulänge',t:'n',u:'mm',s:5},{k:'sattel',l:'Sattelhöhe',t:'n',u:'mm',s:1}]}
+];
+const S={bikes:[],cats:[],sel:'all',filter:'',cmp:[]};
+let db=null,col=null,dl=null,undoFn=null,tT=0;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'.'+m+'.'+y};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const allCats=()=>[...DEF_CATS,...S.cats.filter(c=>!DEF_CATS.includes(c))];
+const bikeOf=id=>S.bikes.find(b=>b.id===id);
+function status(t){const s=$('status');s.textContent=t;s.classList.toggle('on',!!t)}
+function toast(msg,undo){$('tmsg').textContent=msg;undoFn=undo||null;$('tbtn').hidden=!undo;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},6000)}
+
+/* ---------- Speichern ---------- */
+const KEY='setupbuch-v1';
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({bikes:S.bikes,cats:S.cats}))}catch(e){toast('Speichern fehlgeschlagen – Speicher voll? Mach ein Backup.')}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S.bikes=Array.isArray(d.bikes)?d.bikes:[];S.cats=Array.isArray(d.cats)?d.cats:[]}}catch(e){status('Gespeicherte Daten konnten nicht gelesen werden.')}}
+function saveBike(b){const i=S.bikes.findIndex(x=>x.id===b.id);if(i<0)S.bikes.push(b);else S.bikes[i]=b;persist();render()}
+function delBike(id){S.bikes=S.bikes.filter(b=>b.id!==id);if(S.sel===id)S.sel='all';persist();render()}
+function saveCats(){persist();render()}
+
+/* ---------- Anzeige ---------- */
+function render(){renderTabs();renderCmp();renderView()}
+function renderTabs(){
+ $('tabs').innerHTML=`<button class="tab" role="tab" data-act="sel" data-id="all" aria-selected="${S.sel==='all'}">Alle Bikes</button>`+
+  S.bikes.map(b=>`<button class="tab" role="tab" data-act="sel" data-id="${esc(b.id)}" aria-selected="${S.sel===b.id}">${esc(b.name||'Ohne Name')}</button>`).join('')+
+  `<button class="tab add" data-act="newbike">+ Bike</button>`;
+}
+function val(s,g,k){return (s[g]||{})[k]??''}
+function cell(label,v,u){return `<div><dt>${esc(label)}</dt><dd>${v===''?'–':esc(v)+(u?`<small>${esc(u)}</small>`:'')}</dd></div>`}
+function stars(n){n=+n||0;return `<span class="stars" aria-label="${n} von 5 Sternen">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`}
+function card(b,s,showBike){
+ const sel=S.cmp.includes(s.id);
+ const nm=(g,h,m)=>[val(s,g,h)==='Andere'?'':val(s,g,h),val(s,g,m)].filter(Boolean).join(' ');
+ const tire=[val(s,'reifen','mv'),val(s,'reifen','mh')].filter(Boolean);
+ const parts=[nm('gabel','hersteller','modell'),nm('daempfer','hersteller','modell'),tire.length===2&&tire[0]===tire[1]?tire[0]:tire.join(' / ')].filter(Boolean);
+ const dp=val(s,'daempfer','druck'),df=val(s,'daempfer','feder');
+ return `<article class="su${s.aktuell?' cur':''}${sel?' sel':''}">
+  <header><div><h3>${esc(s.name||'Setup')}</h3><div class="meta">${esc(fmtD(s.datum))}${showBike?' · '+esc(b.name):''}</div></div>${s.aktuell?'<span class="badge">AKTUELL</span>':''}</header>
+  ${parts.length?`<p class="parts">${parts.map(esc).join(' · ')}</p>`:''}
+  ${(s.cats||[]).length?`<div class="tags">${s.cats.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}
+  <dl class="key">${cell('Gabel',val(s,'gabel','druck'),'psi')}${dp!==''||df===''?cell('Dämpfer',dp,/^[\d.,]+$/.test(dp)?'psi':''):cell('Feder',df,'lbs')}${cell('Reifen v',val(s,'reifen','pv'),'bar')}${cell('Reifen h',val(s,'reifen','ph'),'bar')}</dl>
+  ${s.stars?stars(s.stars):''}
+  ${s.notiz?`<p class="note">${esc(s.notiz)}</p>`:''}
+  <div class="acts">
+   <button class="btn sm" data-act="edit" data-b="${esc(b.id)}" data-s="${esc(s.id)}">Bearbeiten</button>
+   <button class="btn sm" data-act="copy" data-b="${esc(b.id)}" data-s="${esc(s.id)}">Kopieren</button>
+   ${s.aktuell?'':`<button class="btn sm" data-act="cur" data-b="${esc(b.id)}" data-s="${esc(s.id)}">Als aktuell</button>`}
+   <button class="btn sm" data-act="cmp" data-s="${esc(s.id)}" aria-pressed="${sel}">${sel?'✓ Im Vergleich':'Vergleichen'}</button>
+   <button class="btn sm dng" data-act="dels" data-b="${esc(b.id)}" data-s="${esc(s.id)}">Löschen</button>
+  </div></article>`;
+}
+function renderView(){
+ const v=$('view');
+ if(!S.bikes.length){v.innerHTML=`<div class="empty"><h2>Noch keine Bikes</h2><p class="mut">Leg deine Bikes an, dann kannst du pro Bike beliebig viele Setups speichern.</p><div class="acts"><button class="btn pri" data-act="starter">Meine 4 Bikes anlegen</button><button class="btn" data-act="newbike">Einzelnes Bike hinzufügen</button></div><p class="mut" style="font-size:14px;margin-top:12px">${STARTER.map(esc).join(' · ')}</p></div>`;return}
+ const bike=S.sel==='all'?null:bikeOf(S.sel);
+ let h='';
+ if(bike){
+  const spec=[bike.typ,bike.jahr,(bike.fwv||bike.fwh)?`${bike.fwv||'–'}/${bike.fwh||'–'} mm`:'',bike.rad?bike.rad+'"':''].filter(Boolean).map(esc).join(' · ');
+  h+=`<div class="bike"><div class="ph" style="${bike.foto&&/^data:image\//.test(bike.foto)?`background-image:url('${bike.foto.replace(/'/g,'')}')`:''}">${bike.foto?'':'kein Foto'}</div><div><h2>${esc(bike.name)}</h2><p class="spec">${spec||'Noch keine Grunddaten'}</p><div class="acts"><button class="btn pri" data-act="news" data-b="${esc(bike.id)}">+ Neues Setup</button><button class="btn" data-act="editbike" data-b="${esc(bike.id)}">Bike bearbeiten</button></div></div></div>`;
+ }
+ h+=`<div class="filters" role="group" aria-label="Einsatzbereich filtern"><button class="chip" data-act="filter" data-c="" aria-pressed="${!S.filter}">Alle Bereiche</button>${allCats().map(c=>`<button class="chip" data-act="filter" data-c="${esc(c)}" aria-pressed="${S.filter===c}">${esc(c)}</button>`).join('')}</div>`;
+ const list=[];(bike?[bike]:S.bikes).forEach(b=>(b.setups||[]).forEach(s=>{if(!S.filter||(s.cats||[]).includes(S.filter))list.push([b,s])}));
+ list.sort((a,b)=>(b[1].aktuell-a[1].aktuell)||String(b[1].datum).localeCompare(String(a[1].datum)));
+ if(!list.length){h+=`<div class="empty"><h2>${S.filter?'Keine Setups für «'+esc(S.filter)+'»':'Noch keine Setups'}</h2><p class="mut">${bike?'Erfasse dein erstes Setup für dieses Bike.':'Wähle oben ein Bike und erfasse ein Setup.'}</p>${bike?`<div class="acts"><button class="btn pri" data-act="news" data-b="${esc(bike.id)}">+ Neues Setup</button></div>`:''}</div>`}
+ else h+=`<div class="grid">${list.map(([b,s])=>card(b,s,!bike)).join('')}</div>`;
+ v.innerHTML=h;
+}
+function findS(id){for(const b of S.bikes)for(const s of b.setups||[])if(s.id===id)return[b,s];return null}
+function renderCmp(){
+ S.cmp=S.cmp.filter(id=>findS(id));
+ const c=$('cmp');
+ if(S.cmp.length<2){c.innerHTML=S.cmp.length?`<p class="mut">1 Setup gewählt – wähle ein zweites zum Vergleichen.</p>`:'';return}
+ const[A,B]=S.cmp.map(findS);
+ const row=(l,a,b)=>`<tr class="${String(a)!==String(b)?'diff':''}"><td>${esc(l)}</td><td>${esc(a===''?'–':a)}</td><td>${esc(b===''?'–':b)}</td></tr>`;
+ let r=row('Bike',A[0].name,B[0].name)+row('Datum',fmtD(A[1].datum),fmtD(B[1].datum))+row('Einsatz',(A[1].cats||[]).join(', '),(B[1].cats||[]).join(', '))+row('Bewertung',A[1].stars?A[1].stars+' / 5':'',B[1].stars?B[1].stars+' / 5':'');
+ G.forEach(g=>{r+=`<tr class="grp"><td colspan="3">${esc(g.t)}</td></tr>`;g.f.forEach(({k,l,t,u})=>{const f=s=>{const x=val(s,g.k,k);return x===''?'':x+(t==='w'?'"':u?' '+u:'')};r+=row(l,f(A[1]),f(B[1]))})});
+ r+=row('Notiz',A[1].notiz||'',B[1].notiz||'');
+ c.innerHTML=`<div class="cmpbox"><header><h2>Vergleich</h2><button class="btn sm" data-act="cmpclose">Schliessen</button></header><p class="mut" style="margin:0 0 8px;font-size:14px">Unterschiede sind farbig markiert.</p><div class="scroll"><table><thead><tr><th></th><th>${esc(A[1].name)}</th><th>${esc(B[1].name)}</th></tr></thead><tbody>${r}</tbody></table></div></div>`;
+}
+
+/* ---------- Formulare ---------- */
+function openSheet(html){$('sheet').innerHTML=html;$('ov').hidden=false;const f=$('sheet').querySelector('input,select,textarea,button');f&&f.focus()}
+function closeSheet(){$('ov').hidden=true;$('sheet').innerHTML=''}
+function setupForm(bid,sid,copy){
+ const b=bikeOf(bid);const list=b.setups||[];const src=sid?list.find(s=>s.id===sid):null;
+ const base=!sid&&(list.find(x=>x.aktuell)||[...list].sort((x,y)=>String(y.datum).localeCompare(String(x.datum)))[0]);
+ const s=src?clone(src):base?{...clone(base),name:'',cats:[],stars:0,notiz:''}:{name:'',cats:[],stars:0,notiz:''};
+ if(!sid){s.datum=today();s.aktuell=!list.length}
+ if(copy){s.name='Kopie von '+(s.name||'Setup');s.datum=today();s.aktuell=false}
+ const editing=sid&&!copy;
+ let h=`<header><h2>${editing?'Setup bearbeiten':copy?'Setup kopieren':'Neues Setup'}</h2>${base?`<p class="mut" style="margin:6px 0 0;font-size:14px">Vorausgefüllt mit «${esc(base.name)}» – ändere nur, was anders ist.</p>`:''}</header><form class="body" id="sf" data-b="${esc(bid)}" data-s="${editing?esc(sid):''}">
+ <fieldset><legend>Allgemein</legend><div class="fg">
+  <label class="w">Name<input name="name" required value="${esc(s.name)}" placeholder="z. B. Bikepark Lenzerheide"></label>
+  <label>Datum<input type="date" name="datum" value="${esc(s.datum)}"></label>
+  <label>Bike<select name="bike">${S.bikes.map(x=>`<option value="${esc(x.id)}"${x.id===bid?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+  <label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" name="aktuell" style="min-height:22px;width:22px"${s.aktuell?' checked':''}> Aktuelles Setup</label>
+ </div></fieldset>
+ <fieldset><legend>Einsatzbereich</legend><div class="tags" id="cats" style="gap:6px">${allCats().map(c=>`<button type="button" class="chip" data-act="tcat" data-c="${esc(c)}" aria-pressed="${(s.cats||[]).includes(c)}">${esc(c)}</button>`).join('')}</div>
+  <div class="addcat"><input id="ncat" placeholder="Eigener Bereich, z. B. Downhill" aria-label="Eigener Einsatzbereich"><button type="button" class="btn sm" data-act="addcat">Hinzufügen</button></div>
+  <p class="mut" style="margin:14px 0 2px;font-size:14px">Wie gut hat es funktioniert?</p>
+  <div class="starin" id="starin" data-v="${+s.stars||0}">${[1,2,3,4,5].map(i=>`<button type="button" data-act="star" data-v="${i}" class="${i<=s.stars?'on':''}" aria-label="${i} Sterne">★</button>`).join('')}</div>
+  <label style="margin-top:8px">Notiz<textarea name="notiz" placeholder="z. B. zu weich im Bikepark, hinten 1 Klick schneller">${esc(s.notiz)}</textarea></label>
+ </fieldset>`;
+ G.forEach(g=>{h+=`<fieldset><legend>${esc(g.t)}</legend><div class="fg">`+g.f.map(f=>fieldHtml(g,f,s)).join('')+`</div></fieldset>`});
+ h+=`</form><footer><button class="btn" data-act="close">Abbrechen</button><button class="btn pri" data-act="savesetup">Speichern</button></footer>`;
+ openSheet(h);
+}
+const opt=(v,cur,lab)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(lab??v)}</option>`;
+function prodHtml(cat,h,v,nm){
+ const list=(CAT[cat][h]||{}).p||[];
+ if(!list.length)return `<input name="${nm}__o" value="${esc(v)}" placeholder="Modell eintippen" aria-label="Modell">`;
+ const other=v&&!list.includes(v);
+ return `<select name="${nm}" data-other="${nm}__o" aria-label="Modell"><option value="">– wählen –</option>${list.map(p=>opt(p,v)).join('')}<option value="__o"${other?' selected':''}>Anderes …</option></select><input name="${nm}__o" value="${other?esc(v):''}" placeholder="Modell eintippen" aria-label="Anderes Modell"${other?'':' hidden'}>`;
+}
+const verOpts=(cat,h)=>((CAT[cat][h]||{}).v||[]).map(x=>`<option value="${esc(x)}">`).join('');
+function fieldHtml(g,f,s){
+ const nm=g.k+'.'+f.k,v=String(val(s,g.k,f.k)),id='f-'+g.k+'-'+f.k,L=esc(f.l);
+ if(f.t==='h'){const hs=Object.keys(CAT[f.cat]);const sel=`<select name="${nm}" data-hk="${f.k}" data-g="${g.k}" aria-label="${L}"><option value="">–</option>${hs.map(x=>opt(x,v)).join('')}${v&&v!=='Andere'&&!hs.includes(v)?opt(v,v):''}<option value="Andere"${v==='Andere'?' selected':''}>Andere</option></select>`;
+  return f.same?`<div class="lab"><span>${L}<button type="button" class="link" data-act="same">wie vorne</button></span>${sel}</div>`:`<label>${L}${sel}</label>`}
+ if(f.t==='p')return `<div class="lab">${L}<div id="${id}" class="pw">${prodHtml(f.cat,val(s,g.k,f.h),v,nm)}</div></div>`;
+ if(f.t==='v')return `<label>${L}<input name="${nm}" list="dl-${id}" value="${esc(v)}" placeholder="optional"><datalist id="dl-${id}">${verOpts(f.cat,val(s,g.k,f.h))}</datalist></label>`;
+ if(f.t==='w')return `<label>${L}<select name="${nm}"><option value="">–</option>${WIDTHS.map(w=>opt(w,v,w+'"')).join('')}${v&&!WIDTHS.includes(v)?opt(v,v,v+'"'):''}</select></label>`;
+ if(f.t==='b')return `<label>${L}<select name="${nm}"><option value="">–</option>${opt('Ja',v)}${opt('Nein',v)}</select></label>`;
+ if(f.t==='n')return `<div class="lab"><span>${L}${f.u?` <span class="u">(${esc(f.u)})</span>`:''}</span><div class="num"><button type="button" data-act="step" data-d="-1" aria-label="${L} minus">−</button><input name="${nm}" value="${esc(v)}" inputmode="decimal" data-s="${f.s||1}" aria-label="${L}"><button type="button" data-act="step" data-d="1" aria-label="${L} plus">+</button></div></div>`;
+ return `<label class="w">${L}<input name="${nm}" value="${esc(v)}"></label>`;
+}
+function readField(form,nm,f){
+ if(f.t==='p'){const sel=form.elements[nm];if(sel&&sel.value!=='__o')return sel.value;const o=form.elements[nm+'__o'];return o?o.value.trim():''}
+ const el=form.elements[nm];return el?el.value.trim():'';
+}
+function saveSetupForm(){
+ const f=$('sf');if(!f.name.value.trim()){f.name.focus();f.name.placeholder='Bitte einen Namen eingeben';return}
+ const fromB=f.dataset.b,sid=f.dataset.s,toB=f.bike.value;
+ const old=sid?(bikeOf(fromB).setups||[]).find(s=>s.id===sid):null;
+ const s={id:sid||uid(),name:f.name.value.trim(),datum:f.datum.value,aktuell:f.aktuell.checked,notiz:f.notiz.value.trim(),stars:+$('starin').dataset.v||0,
+  cats:[...f.querySelectorAll('#cats [aria-pressed=true]')].map(b=>b.dataset.c)};
+ G.forEach(g=>{s[g.k]={};g.f.forEach(x=>{s[g.k][x.k]=readField(f,g.k+'.'+x.k,x)})});
+ if(old&&fromB!==toB){const fb=clone(bikeOf(fromB));fb.setups=fb.setups.filter(x=>x.id!==sid);saveBike(fb)}
+ const tb=clone(bikeOf(toB));tb.setups=tb.setups||[];
+ if(s.aktuell)tb.setups.forEach(x=>x.aktuell=false);
+ const i=tb.setups.findIndex(x=>x.id===s.id);if(i<0)tb.setups.push(s);else tb.setups[i]=s;
+ saveBike(tb);closeSheet();toast('Setup gespeichert');
+}
+function bikeForm(bid){
+ const b=bid?bikeOf(bid):{name:'',typ:'',jahr:'',fwv:'',fwh:'',rad:'',foto:''};
+ openSheet(`<header><h2>${bid?'Bike bearbeiten':'Neues Bike'}</h2></header><form class="body" id="bf" data-b="${bid?esc(bid):''}"><fieldset><div class="fg">
+  <label class="w">Name<input name="name" required value="${esc(b.name)}" placeholder="z. B. Commencal FRS V3"></label>
+  <label>Typ<input name="typ" list="typen" value="${esc(b.typ)}"></label>
+  <label>Jahrgang<input name="jahr" inputmode="numeric" value="${esc(b.jahr)}"></label>
+  <label>Federweg vorne <span class="u">(mm)</span><input name="fwv" inputmode="numeric" value="${esc(b.fwv)}"></label>
+  <label>Federweg hinten <span class="u">(mm)</span><input name="fwh" inputmode="numeric" value="${esc(b.fwh)}"></label>
+  <label>Laufradgrösse<input name="rad" list="raeder" value="${esc(b.rad)}" placeholder="29 / 27.5 / Mullet"></label>
+  <label class="w">Foto (optional)<input type="file" name="foto" accept="image/*"></label>
+ </div></fieldset>
+ <datalist id="typen"><option>Enduro</option><option>Downhill</option><option>Trail</option><option>Freeride</option><option>E-Bike</option></datalist>
+ <datalist id="raeder"><option>29</option><option>27.5</option><option>Mullet (29/27.5)</option></datalist>
+ ${bid&&b.foto?'<p class="mut" style="font-size:14px">Ein Foto ist gespeichert. Neues Foto wählen, um es zu ersetzen.</p>':''}
+ </form><footer>${bid?'<button class="btn dng" data-act="delbike" style="margin-right:auto">Bike löschen</button>':''}<button class="btn" data-act="close">Abbrechen</button><button class="btn pri" data-act="savebike">Speichern</button></footer>`);
+}
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const m=480,r=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};img.onerror=rej;img.src=u})}
+async function saveBikeForm(){
+ const f=$('bf');if(!f.name.value.trim()){f.name.focus();return}
+ const bid=f.dataset.b;const b=bid?clone(bikeOf(bid)):{id:uid(),setups:[],order:S.bikes.length,foto:''};
+ ['name','typ','jahr','fwv','fwh','rad'].forEach(k=>b[k]=f[k].value.trim());
+ const file=f.foto.files[0];if(file){try{b.foto=await shrink(file)}catch{toast('Foto konnte nicht gelesen werden')}}
+ saveBike(b);S.sel=b.id;closeSheet();render();
+}
+function confirmBox(title,text,yes,fn){openSheet(`<header><h2>${esc(title)}</h2></header><div class="body"><p>${esc(text)}</p></div><footer><button class="btn" data-act="close">Abbrechen</button><button class="btn pri" data-act="yes">${esc(yes)}</button></footer>`);S.yes=fn}
+
+/* ---------- Export ---------- */
+function csv(){
+ const head=['Bike','Setup','Datum','Aktuell','Einsatzbereiche','Bewertung','Notiz'];G.forEach(g=>g.f.forEach(({l,u})=>head.push(g.t+' '+l+(u?' ('+u+')':''))));
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[head.map(q).join(';')];
+ S.bikes.forEach(b=>(b.setups||[]).forEach(s=>{const r=[b.name,s.name,fmtD(s.datum),s.aktuell?'Ja':'',(s.cats||[]).join(', '),s.stars||'',s.notiz];G.forEach(g=>g.f.forEach(({k})=>r.push(val(s,g.k,k))));rows.push(r.map(q).join(';'))}));
+ return '﻿'+rows.join('\r\n');
+}
+function backup(){return JSON.stringify({app:'setup-buch',v:1,datum:today(),bikes:S.bikes,cats:S.cats},null,1)}
+async function give(name,data){
+ const type=name.endsWith('.csv')?'text/csv':'application/json';
+ const file=new File([data],name,{type});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+ toast('Datei gespeichert (Ordner «Downloads»)');
+ try{localStorage.setItem(KEY+'-lastbackup',today())}catch{}
+}
+function exportSheet(){openSheet(`<header><h2>Export & Backup</h2></header><div class="body">
+ <p>Als <b>Excel/CSV</b> exportieren: eine Zeile pro Setup, alle Werte – öffnet sich direkt in Excel.</p><button class="btn pri" data-act="csv">CSV für Excel herunterladen</button>
+ <p style="margin-top:22px">Ein <b>Backup</b> enthält alles inkl. Fotos und lässt sich hier wieder einlesen.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="json">Backup herunterladen</button><button class="btn" data-act="import">Backup einlesen</button></div>
+ </div><footer><button class="btn" data-act="close">Schliessen</button></footer>`)}
+
+/* ---------- Klicks ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,B=t.dataset.b,Sd=t.dataset.s;
+ if(a==='sel'){S.sel=t.dataset.id;S.filter='';render();window.scrollTo({top:0})}
+ else if(a==='newbike')bikeForm(null);
+ else if(a==='editbike')bikeForm(B);
+ else if(a==='starter'){STARTER.forEach((n,i)=>saveBike({id:uid(),name:n,typ:n.includes('Flyer')?'E-Bike':'',jahr:'',fwv:'',fwh:'',rad:'',foto:'',order:i,setups:[]}));toast('4 Bikes angelegt – ergänze die Grunddaten unter «Bike bearbeiten»')}
+ else if(a==='news')setupForm(B,null,false);
+ else if(a==='edit')setupForm(B,Sd,false);
+ else if(a==='copy')setupForm(B,Sd,true);
+ else if(a==='cur'){const b=clone(bikeOf(B));b.setups.forEach(s=>s.aktuell=s.id===Sd);saveBike(b)}
+ else if(a==='cmp'){S.cmp=S.cmp.includes(Sd)?S.cmp.filter(x=>x!==Sd):[...S.cmp,Sd].slice(-2);render();if(S.cmp.length===2)$('cmp').scrollIntoView({behavior:'smooth'})}
+ else if(a==='cmpclose'){S.cmp=[];render()}
+ else if(a==='dels'){const b=clone(bikeOf(B));const old=clone(b);b.setups=b.setups.filter(s=>s.id!==Sd);saveBike(b);toast('Setup gelöscht',()=>saveBike(old))}
+ else if(a==='filter'){S.filter=t.dataset.c;render()}
+ else if(a==='close')closeSheet();
+ else if(a==='yes'){const f=S.yes;S.yes=null;closeSheet();f&&f()}
+ else if(a==='savesetup')saveSetupForm();
+ else if(a==='savebike')saveBikeForm();
+ else if(a==='delbike'){const id=$('bf').dataset.b;const b=bikeOf(id);confirmBox('Bike löschen?',`«${b.name}» und alle ${(b.setups||[]).length} Setups werden gelöscht.`,'Löschen',()=>{const old=clone(b);delBike(id);toast('Bike gelöscht',()=>{saveBike(old);S.sel=old.id;render()})})}
+ else if(a==='tcat')t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');
+ else if(a==='addcat'){const i=$('ncat');const c=i.value.trim();if(!c)return;if(!allCats().includes(c)){S.cats.push(c);saveCats()}
+  let btn=[...$('cats').children].find(x=>x.dataset.c===c);if(!btn){btn=document.createElement('button');btn.type='button';btn.className='chip';btn.dataset.act='tcat';btn.dataset.c=c;btn.textContent=c;$('cats').append(btn)}btn.setAttribute('aria-pressed','true');i.value=''}
+ else if(a==='star'){const w=$('starin');const v=+t.dataset.v===+w.dataset.v?0:+t.dataset.v;w.dataset.v=v;[...w.children].forEach((x,i)=>x.classList.toggle('on',i<v))}
+ else if(a==='step'){const i=t.parentElement.querySelector('input');const st=+i.dataset.s||1;const cur=parseFloat(String(i.value).replace(',','.'));const n=(isNaN(cur)?0:cur)+st*(+t.dataset.d);i.value=String(Math.max(0,+n.toFixed(2)))}
+ else if(a==='same'){const f=$('sf');const hh=f.elements['reifen.hh'];hh.value=f.elements['reifen.hv'].value;hh.dispatchEvent(new Event('change',{bubbles:true}));f.elements['reifen.kh'].value=f.elements['reifen.kv'].value;f.elements['reifen.bh'].value=f.elements['reifen.bv'].value}
+ else if(a==='export')exportSheet();
+ else if(a==='csv')give('setup-buch-'+today()+'.csv',csv());
+ else if(a==='json')give('setup-buch-backup-'+today()+'.json',backup());
+ else if(a==='import')$('imp').click();
+});
+$('tbtn').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').hidden=true;f&&f()});
+$('sheet').addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.hk){const g=G.find(x=>x.k===t.dataset.g);g.f.filter(f=>f.h===t.dataset.hk).forEach(f=>{const id='f-'+g.k+'-'+f.k;
+  if(f.t==='p')$(id).innerHTML=prodHtml(f.cat,t.value,'',g.k+'.'+f.k);
+  if(f.t==='v'){$('dl-'+id).innerHTML=verOpts(f.cat,t.value);t.form.elements[g.k+'.'+f.k].value=''}})}
+ if(t.dataset.other){const o=t.form.elements[t.dataset.other];o.hidden=t.value!=='__o';if(!o.hidden)o.focus()}
+});
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeSheet();if(e.key==='Enter'&&e.target.id==='ncat'){e.preventDefault();e.target.nextElementSibling.click()}});
+document.addEventListener('submit',e=>e.preventDefault());
+$('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());if(!Array.isArray(d.bikes))throw 0;
+  confirmBox('Backup einlesen?',`${d.bikes.length} Bikes aus dem Backup vom ${fmtD(d.datum)||'?'} werden übernommen. Bikes mit gleicher Kennung werden überschrieben.`,'Einlesen',()=>{
+   d.bikes.forEach(b=>{if(b&&typeof b.id==='string'&&/^[\w.~:@+-]{1,100}$/.test(b.id))saveBike({...b,setups:Array.isArray(b.setups)?b.setups:[]})});
+   if(Array.isArray(d.cats)){d.cats.forEach(c=>{if(typeof c==='string'&&!allCats().includes(c))S.cats.push(c)});saveCats()}
+   toast('Backup eingelesen')})}
+ catch{toast('Das ist keine gültige Backup-Datei')}});
+
+/* ---------- Start ---------- */
+load();render();
+try{const lb=localStorage.getItem(KEY+'-lastbackup');const n=S.bikes.reduce((a,b)=>a+(b.setups||[]).length,0);
+ if(n&&(!lb||(Date.now()-new Date(lb))/864e5>30))status('Tipp: Dein letztes Backup ist über 30 Tage alt (oder es gibt noch keins). «Export / Backup» → «Backup herunterladen».')}catch{}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
