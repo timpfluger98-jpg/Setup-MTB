@@ -1,5 +1,5 @@
 // Setup-Buch MTB – Offline-Speicher. Bei Updates die Versionsnummer erhöhen.
-const CACHE = 'setupbuch-v1';
+const CACHE = 'setupbuch-v2';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
