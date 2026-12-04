@@ -129,7 +129,7 @@ tr.dr td:not(:first-child){background:var(--acc2);font-weight:600}
 
 <style>
 .fab{position:fixed;right:16px;bottom:calc(80px + var(--sb));z-index:6;width:60px;height:60px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:34px;line-height:1;box-shadow:0 6px 18px rgb(0 0 0/.28)}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sb)}
 .nav button{border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut)}
 .nav button svg{width:24px;height:24px}
 .nav button[aria-current=page]{color:var(--acc)}
@@ -190,6 +190,39 @@ button.link{border:0;background:none;color:var(--acc);font-weight:600;padding:0 
 .srow .n{font-weight:600}
 .srow .d{font-size:13px;color:var(--mut)}
 .srow .f{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:inherit}
+.srch{display:block;margin-bottom:10px}
+.srch input{background:var(--card)}
+.tr{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px;margin-bottom:8px}
+.tr h3{font-size:21px;display:flex;align-items:center;gap:6px}
+.tr h3 svg{flex:none;width:18px;height:18px;color:var(--acc)}
+.tr .meta{font-size:13px;color:var(--mut);margin-top:2px}
+.tags span.dif{color:#fff;background:#7b8086}
+.tags span.d1{background:#2f8a3e}.tags span.d2{background:#2b62c4}.tags span.d3{background:#c9362b}.tags span.d4{background:#16181a;outline:1px solid #555}
+.rg{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.05em;color:var(--mut);text-transform:uppercase;margin:14px 2px 6px}
+.locbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.locbox>b{font:700 19px "Barlow Condensed",sans-serif}
+.locv{font-size:15px}
+.locv .co{font:700 22px "Barlow Condensed",sans-serif;color:var(--ink)}
+.locv .acts{display:flex;gap:8px;margin-top:8px}
+.locv .acts .btn{flex:1}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;font-size:15px}
+.facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600}
+.here{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.here button{text-align:left;min-height:46px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:15px}
+.here small{display:block;color:var(--mut);font-size:13px}
+.col2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.pg .chip{min-height:42px}
+.sug .lab .why{font-size:12.5px;color:var(--mut);line-height:1.3}
+.sug h3{font:700 19px "Barlow Condensed",sans-serif;margin:14px 0 6px}
+.notes{margin:14px 0 0;padding:12px 14px 12px 30px;background:var(--acc2);border-radius:12px;font-size:14px}
+.notes li{margin:3px 0}
+.bkpick{display:flex;flex-direction:column;gap:8px;padding:10px 16px 16px}
+.bkpick button{text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);min-height:60px}
+.bkpick b{font:700 20px "Barlow Condensed",sans-serif;display:block}
+.bkpick small{color:var(--mut);font-size:13px}
 </style>
 <div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="tbtn" hidden>Rückgängig</button></div>
@@ -197,7 +230,7 @@ button.link{border:0;background:none;color:var(--acc);font-weight:600;padding:0 
 
 <script>
 {
-const VERSION='2.0';
+const VERSION='2.3';
 const DEF_CATS=['Flowtrail','Bikepark','Technisch/steil','Tour','Enduro-Rennen','Nass/Matsch'];
 const CONDS=['Trocken','Staubig','Feucht','Nass','Matsch','Schnee'];
 const TYPES=['Trail','Enduro','Freeride','Downhill','XC','Hardtail','E-Bike','E-Enduro','Dirt/Slope'];
@@ -300,7 +333,7 @@ const G=[
 const DF=[['gabel','druck','Gabel','psi'],['gabel','sag','Gabel Sag','%'],['gabel','reb','Gabel Reb',''],['gabel','lsc','Gabel LSC',''],['gabel','hsc','Gabel HSC',''],['gabel','tokens','Gabel Tokens',''],['daempfer','druck','Dämpfer','psi'],['daempfer','feder','Feder','lbs'],['daempfer','sag','Dämpfer Sag','%'],['daempfer','reb','Dämpfer Reb',''],['daempfer','lsc','Dämpfer LSC',''],['daempfer','hsc','Dämpfer HSC',''],['daempfer','tokens','Dämpfer Tokens',''],['reifen','pv','Reifen v','bar'],['reifen','ph','Reifen h','bar']];
 const QA=[['Gabel',[['gabel','druck'],['gabel','reb'],['gabel','lsc'],['gabel','hsc']]],['Dämpfer',[['daempfer','*'],['daempfer','reb'],['daempfer','lsc'],['daempfer','hsc']]],['Reifen',[['reifen','pv'],['reifen','ph']]]];
 const KEY='setupbuch-v1';
-const S={bikes:[],cats:[],view:'setups',sel:'all',filter:'',open:{},cmpA:'',cmpB:''};
+const S={bikes:[],cats:[],trails:[],tq:'',tm:'mine',view:'setups',sel:'all',filter:'',open:{},cmpA:'',cmpB:''};
 let undoFn=null,tT=0,yesFn=null,menuCtx=null;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -319,10 +352,10 @@ function status(t){const s=$('status');if(s){s.textContent=t;s.hidden=!t}}
 function toast(msg,undo){$('tmsg').textContent=msg;undoFn=undo||null;$('tbtn').hidden=!undo;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},5000)}
 
 /* ---------- Speicher (auf dem Gerät) ---------- */
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({bikes:S.bikes,cats:S.cats}))}catch(e){toast('Speichern fehlgeschlagen – Speicher voll? Mach ein Backup.')}}
-function persistUI(){try{localStorage.setItem(KEY+'-ui',JSON.stringify({sel:S.sel,view:S.view}))}catch{}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S.bikes=Array.isArray(d.bikes)?d.bikes:[];S.cats=Array.isArray(d.cats)?d.cats:[]}
- const u=JSON.parse(localStorage.getItem(KEY+'-ui')||'null');if(u){S.sel=u.sel||'all';S.view=u.view||'setups'}}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({bikes:S.bikes,cats:S.cats,trails:S.trails}))}catch(e){toast('Speichern fehlgeschlagen – Speicher voll? Mach ein Backup.')}}
+function persistUI(){try{localStorage.setItem(KEY+'-ui',JSON.stringify({sel:S.sel,view:S.view,tm:S.tm}))}catch{}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S.bikes=Array.isArray(d.bikes)?d.bikes:[];S.cats=Array.isArray(d.cats)?d.cats:[];S.trails=Array.isArray(d.trails)?d.trails:[]}
+ const u=JSON.parse(localStorage.getItem(KEY+'-ui')||'null');if(u){S.sel=u.sel||'all';S.view=u.view||'setups';S.tm=u.tm==='all'?'all':'mine'}}catch(e){}
  if(S.sel!=='all'&&!bikeOf(S.sel))S.sel=S.bikes[0]?S.bikes[0].id:'all'}
 function saveBike(b){const i=S.bikes.findIndex(x=>x.id===b.id);if(i<0)S.bikes.push(b);else S.bikes[i]=b;persist();render()}
 function delBike(id){S.bikes=S.bikes.filter(b=>b.id!==id);if(S.sel===id)S.sel=S.bikes[0]?S.bikes[0].id:'all';persist();render()}
@@ -355,18 +388,19 @@ const ICON={
  setups:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4v16M5 7h14M5 12h10M5 17h12"/></svg>',
  bikes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 9h7l2.5 7.5M9 9l3 7.5h-6.5M15 6h2.5"/></svg>',
  cmp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4v16M16 4v16M3 9h5M16 15h5M3 15h5M16 9h5"/></svg>',
+ trails:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
 };
 
 /* ---------- Anzeige ---------- */
 function render(){renderTop();renderMain();renderNav()}
 function renderNav(){
- $('nav').innerHTML=[['setups','Setups'],['bikes','Bikes'],['cmp','Vergleich'],['more','Mehr']].map(([k,l])=>`<button data-act="view" data-v="${k}"${S.view===k?' aria-current="page"':''}>${ICON[k]}${l}</button>`).join('');
- $('fab').hidden=!(S.view==='setups'||S.view==='bikes');
- $('fab').setAttribute('aria-label',S.view==='bikes'?'Neues Bike':'Neues Setup');
+ $('nav').innerHTML=[['setups','Setups'],['bikes','Bikes'],['trails','Trails'],['cmp','Vergleich'],['more','Mehr']].map(([k,l])=>`<button data-act="view" data-v="${k}"${S.view===k?' aria-current="page"':''}>${ICON[k]}${l}</button>`).join('');
+ $('fab').hidden=!(S.view==='setups'||S.view==='bikes'||S.view==='trails');
+ $('fab').setAttribute('aria-label',S.view==='bikes'?'Neues Bike':S.view==='trails'?'Neuer Trail':'Neues Setup');
 }
 function renderTop(){
- const titles={setups:'Setups',bikes:'Meine Bikes',cmp:'Vergleich',more:'Mehr'};
+ const titles={setups:'Setups',bikes:'Meine Bikes',trails:'Trails',cmp:'Vergleich',more:'Mehr'};
  let h=`<div class="row"><div><h1>Setup<b>-</b>Buch</h1></div><span class="sub">${esc(titles[S.view])}</span></div>`;
  if(S.view==='setups'&&S.bikes.length)h+=`<div class="chips" role="group" aria-label="Bike wählen">${S.bikes.map(b=>`<button class="bchip" data-act="sel" data-id="${esc(b.id)}" aria-pressed="${S.sel===b.id}">${esc(bname(b))}</button>`).join('')}<button class="bchip" data-act="sel" data-id="all" aria-pressed="${S.sel==='all'}">Alle</button></div>`;
  else h+='<div style="height:12px"></div>';
@@ -378,6 +412,7 @@ function renderMain(){
  if(S.view==='setups')h+=viewSetups();
  else if(S.view==='bikes')h+=viewBikes();
  else if(S.view==='cmp')h+=viewCmp();
+ else if(S.view==='trails')h+=viewTrails();
  else h+=viewMore();
  m.innerHTML=h;
  if(S.view==='setups')backupHint();
@@ -441,11 +476,219 @@ function viewCmp(){
 function viewMore(){
  let lb='';try{lb=localStorage.getItem(KEY+'-lastbackup')||''}catch{}
  const own=S.cats.filter(c=>!DEF_CATS.includes(c));
- return `<div class="panel"><h2>Backup</h2><p>Deine Daten liegen nur auf diesem Handy. Letztes Backup: <b>${lb?esc(fmtD(lb)):'noch keins'}</b></p><div class="col"><button class="btn pri" data-act="json">Backup herunterladen</button><button class="btn" data-act="import">Backup einlesen</button></div></div>
- <div class="panel"><h2>Excel-Export</h2><p>Alle Setups als Tabelle (eine Zeile pro Setup), öffnet sich in Excel.</p><button class="btn wide" data-act="csv">CSV für Excel</button></div>
+ return `<div class="panel"><h2>Backup</h2><p>Bikes, Setups und deine Trails liegen nur auf diesem Handy. Letztes Backup: <b>${lb?esc(fmtD(lb)):'noch keins'}</b></p><div class="col"><button class="btn pri" data-act="json">Backup herunterladen</button><button class="btn" data-act="import">Backup einlesen</button></div></div>
+ <div class="panel"><h2>Excel-Export</h2><p>Alle Setups als Tabelle (eine Zeile pro Setup), öffnet sich in Excel.</p><div class="col"><button class="btn wide" data-act="csv">Setups als CSV</button><button class="btn wide" data-act="tcsv">Meine Trails als CSV</button></div></div>
  <div class="panel"><h2>Eigene Einsatzbereiche</h2>${own.length?`<div class="tags" style="gap:8px">${own.map(c=>`<button class="chip" data-act="delcat" data-c="${esc(c)}">${esc(c)} ✕</button>`).join('')}</div><p class="mut" style="font-size:13px">Tippen zum Entfernen. Bestehende Setups behalten den Eintrag.</p>`:'<p class="mut">Noch keine. Du kannst sie beim Erfassen eines Setups hinzufügen.</p>'}</div>
  <div class="panel"><h2>Über</h2><p class="mut">Setup-Buch MTB · Version ${VERSION} · läuft offline. Werte aus den Hersteller-Listen (Federweg usw.) sind Vorschläge – bitte prüfen.</p></div>`;
 }
+
+/* ---------- Trails ---------- */
+const TDB=[["BielTrail","Biel/Magglingen","Evilard / Biel","BE","Downhill-/Freeride-Trail","schwer","","","Magglingenbahn","15 Sprünge 2–9 m, alle umfahrbar, Bike-Wash bei der Talstation"],["Galgeneichli-Trail","Biel/Magglingen","Evilard","BE","Naturtrail","mittel–schwer","","","Magglingenbahn","natürlicher Downhill mit Steinfeldern, Anliegern, Drops"],["Tiki Taka Trail","Biel/Magglingen","Evilard","BE","Singletrail","schwer","","","Magglingenbahn","technisch, Steine, Wurzeln, einige Sprünge"],["Toskana Trail","Biel/Magglingen","Evilard","BE","Singletrail","mittel","0.44","49","Magglingenbahn","Start hinter dem Freibad Magglingen, flowig"],["Epine Trail","Biel/Magglingen","Evilard","BE","Singletrail","schwer","","","Magglingenbahn","Verlängerung des Toskana Trails"],["La Combe Trail","Biel/Magglingen","Evilard","BE","Wiesentrail","leicht–mittel","","","Magglingenbahn","über Wiesen zum Hof La Combe"],["Kurhausweg Trail","Biel/Magglingen","Evilard","BE","Singletrail","mittel","1.67","81","Magglingenbahn","flowig"],["Geissrücken Trail","Biel/Magglingen","","BE","Singletrail","schwer","","","","sehr enge Spitzkehren"],["Le Champ","Biel/Magglingen","Evilard / Biel","BE","Trail","","","","Magglingenbahn","auch Wanderweg"],["Chavin","Biel/Magglingen","Evilard / Biel","BE","Trail","","","","Magglingenbahn","auch Wanderweg"],["Mocca","Biel/Magglingen","Evilard / Biel","BE","Trail","mittel (blau)","","","Magglingenbahn",""],["Sidebuus","Biel/Magglingen","Evilard / Biel","BE","Trail","","","","Magglingenbahn",""],["Old K","Biel/Magglingen","Evilard / Biel","BE","Trail","sehr schwer (schwarz+)","","","Magglingenbahn",""],["Digi","Biel/Magglingen","Evilard / Biel","BE","Trail","sehr schwer (schwarz+)","","","Magglingenbahn",""],["Wolfsgraben Trail","Biel/Magglingen","Twann-Tüscherz","BE","Singletrail","mittel","","","","lebhaft, teils ruppig"],["Sutzer Wolf Trail","Biel/Magglingen","Sutz-Lattrigen","BE","Trail","","","","","Projekt von trailnet.ch"],["GurtenTrail 2.0","Bern","Köniz","BE","Flowtrail mit Sprüngen","mittel","2.5","240","Gurtenbahn ab Wabern","2025 komplett neu gebaut, rund 40 Sprünge und viele Anlieger, gratis"],["Ulmizer Downhill Trail","Bern","Köniz","BE","Downhill-Trail","mittel–schwer","","","","Sprünge und Roller, oft mit Gurten kombiniert"],["Rysloch Trail (Ulmizberg)","Bern","Köniz","BE","Singletrail","leicht–mittel","0.39","","","eher Flowtrail, wenig technisch"],["Matzeried","Bern","Köniz","BE","Trail","","","","","beliebt (Trailforks-Bewertung 4.1)"],["Rossacker (Gurten)","Bern","Köniz","BE","Trail","","","","","Teil des Gurten-Netzes"],["Gurten Downhill unterer Teil","Bern","Köniz","BE","Singletrail","mittel (S1–S2)","","","","Waldtrail vom Gurten ins Köniztäli"],["Swiss Bike Park Oberried","Bern","Köniz","BE","Skills-/Bikepark","alle Niveaus","","","","gratis, viele Übungsstrecken, barrierefreie Trails"],["Bärenried-Trail","Bern","Münchenbuchsee","BE","Flowtrail","leicht","","","","flowig mit Sprüngen, für alle"],["Bremer-Loop","Bern","Bern (Bremgartenwald)","BE","Trail-Loop","leicht–mittel","","","","bitte nicht abkürzen"],["Schwarzkopf Freeride (Schwarzchopf Trail)","Bern","Ittigen / Bolligen","BE","Freeride-Trail","schwer","","","","mit Grillstelle"],["Grauholz Freeride Trail","Bern","Ittigen / Bolligen","BE","Freeride-Trail","schwer","","","","oft kombiniert mit Schwarzchopf Trail"],["Bantiger Trail","Bern","Bolligen","BE","Singletrail (Wanderweg)","schwer","","","","Treppen, Wurzeln, bei Nässe rutschig, Wanderer beachten"],["Chatzestyg (Bantiger)","Bern","Bolligen","BE","Singletrail","schwer","","","","Variante der Bantiger-Abfahrt"],["Mühlestein Forest Trail","Bern","Krauchthal","BE","Waldtrail","mittel","","","","vom Bantiger Richtung Chloschteralp"],["Pumptrack Ittigen","Bern","Ittigen","BE","Pumptrack","alle Niveaus","","","","familienfreundlich"],["Goldiwheel Trail","Thun","Thun (Goldiwil)","BE","Flowtrail mit Jumpline","mittel","2.23","291","Bike-Shuttle STI Thun–Goldiwil (Wochenende)","Anlieger, Wellen, Sprünge, alles umfahrbar"],["Rabenfluh Trail","Thun","Steffisburg","BE","Flowtrail","mittel","","","Bike-Shuttle (Wochenende)","flowig, verspielt, Airtime"],["Blueme Trail","Thun","Sigriswil (Blueme)","BE","Naturtrail","mittel","","","Bike-Shuttle (Wochenende)","naturnah, lockerer Waldboden"],["Teststrecki","Thun","","BE","Naturtrail","schwer","","","","Old-School-Strecke seit ca. 1990, steil und lose"],["Sunnefeld Jumps","Thun","Steffisburg","BE","Dirt/Jumps","alle Niveaus","","","","mit Airbag, Pumptrack und Skatepark"],["Lerchenfeld Pumptrack","Thun","Thun","BE","Pumptrack","alle Niveaus","","","",""],["Pumptrack Thierachern","Thun","Thierachern","BE","Pumptrack","alle Niveaus","","","",""],["Heartbeat Trail","Thunersee","Beatenberg","BE","Flowtrail, anspruchsvoll","schwer","3.54","560","Standseilbahn Beatenbucht–Beatenberg","steil, technisch, Wurzeln, Steine; Niederhornbahn nennt 2.7 km / 520 Hm"],["Pfengi","Thunersee","Beatenberg","BE","Singletrail","mittel (rot)","2.6","","Niederhornbahn","in beide Richtungen befahrbar"],["Wiriehorn – Tom & Jerrys Line","Thunersee","Diemtigen","BE","Bikepark-Strecke","leicht (blau)","","","Sessellift Wiriehorn","für den ersten Bikepark-Tag"],["Wiriehorn – Old T-Bar Line","Thunersee","Diemtigen","BE","Bikepark-Strecke","mittel (rot)","","","Sessellift Wiriehorn","flowig, Airtime"],["Wiriehorn – Der Mutz","Thunersee","Diemtigen","BE","Downhill-Strecke","schwer (schwarz)","","","Sessellift Wiriehorn","2026 saniert, dazu neue Pro-Line"],["Wiriehorn – Wolf Trail","Thunersee","Diemtigen","BE","Bikepark-Strecke","sehr schwer (lila)","","","Sessellift Wiriehorn","nur für sehr Geübte"],["Freeride Trail Sunnbüel","Berner Oberland","Kandersteg","BE","Freeride-Trail","mittel","4.7","720","Luftseilbahn Kandersteg–Sunnbüel","25 Sprünge, 12 Tables, 10 Gaps, 105 Anlieger"],["Höchst-Trail","Berner Oberland","Adelboden","BE","Flowtrail","mittel","","","Sesselbahn Höchst","Anlieger, Sprünge, Start auf ca. 1900 m"],["Metsch Trail","Berner Oberland","Lenk","BE","Trail","","","","Metschbahn","von Metschstand zur Mittelstation Metsch"],["Bike Trail Schwanden–Brienz","Berner Oberland","Schwanden bei Brienz","BE","Trail","","","","Postauto bis Oberschwanden",""],["Grütsch Trail","Berner Oberland","Lauterbrunnen","BE","Downhill-/Freeride-Trail","mittel–schwer","3","600","Bergbahn Lauterbrunnen–Mürren (BLM)","Flow mit felsigen Passagen, Grütschalp–Lauterbrunnen"],["Rugen Skills Center","Interlaken","Matten bei Interlaken","BE","Skills-Park","alle Niveaus","","","","vier Parcours"],["FLOWline","Arosa Lenzerheide","Vaz/Obervaz","GR","Bikepark-Strecke","leicht (blau)","2.7","346","Rothornbahn bis Scharmoin","für Einsteiger und Familien"],["PRIMEline","Arosa Lenzerheide","Vaz/Obervaz","GR","Bikepark-Strecke","mittel (rot)","","","Rothornbahn bis Scharmoin",""],["SHOREline","Arosa Lenzerheide","Vaz/Obervaz","GR","Bikepark-Strecke","mittel (rot)","","","Rothornbahn bis Scharmoin","klassischer Freeride mit Anliegern, Sprüngen, North-Shore"],["STYLEline","Arosa Lenzerheide","Vaz/Obervaz","GR","Bikepark-Strecke","schwer (schwarz)","","","Rothornbahn bis Scharmoin","grosse Sprünge, Drops, North-Shore"],["STRAIGHTline","Arosa Lenzerheide","Vaz/Obervaz","GR","Downhill (Weltcup)","schwer (schwarz)","","","Rothornbahn bis Scharmoin","Weltcup-Strecke"],["The Great White","Arosa Lenzerheide","Vaz/Obervaz","GR","Alpiner Singletrail","schwer","3.12","369","Rothornbahn","Start auf ca. 2579 m durch Steinmeer, Singletrail-Highlight"],["Hörnli Trail","Arosa Lenzerheide","Arosa","GR","Flowtrail","leicht (blau)","6.8","519","Hörnli-Express","4 Rastplätze, wurzelfrei; app.graubuenden.ch nennt 590 Hm"],["Ochsenalp Trail","Arosa Lenzerheide","Arosa","GR","Singletrail","mittel","2.7","191","","kleine Gegenanstiege, felsige Stellen"],["Älpliseetrail","Arosa Lenzerheide","Arosa","GR","Alpiner Singletrail","schwer","","","",""],["Dark Side of the Moon","Arosa Lenzerheide","","GR","Singletrail","","","","",""],["Tgantieni","Arosa Lenzerheide","Vaz/Obervaz","GR","Trail","","","","",""],["The Pipe","Arosa Lenzerheide","","GR","Trail","","","","",""],["Brambi Flow (701)","Chur","Chur","GR","Flowtrail","leicht (blau)","2.4","407","Brambrüeschbahn","Bergstation bis Mittelstation Känzeli"],["Alpenride","Chur","Chur","GR","Freeride-Trail","mittel (rot)","1.76","327","Brambrüeschbahn","Sprünge, Drops, oberer Teil"],["Chur Flow","Chur","Chur","GR","Freeride-Trail","mittel","2.65","419","Brambrüeschbahn","unterer Teil, Hauptlinie einsteigertauglich"],["Juchs-Trail","Chur","Chur","GR","Singletrail","","","","","Brambrüesch"],["Runca Trail (694)","Flims Laax","Flims","GR","Flowtrail","leicht–mittel (blau/rot)","7.5","640","FlemXpress bis Startgels","IMBA «Flow Country Trail»"],["Never End Trail (695)","Flims Laax","Laax","GR","Freeride-Trail","mittel–schwer","6.2","967","Bahn Laax–Crap Sogn Gion","North-Shore, Tables, technisch; laax.com nennt 7 km / 1150 Hm"],["Segnes Trail (704)","Flims Laax","Flims","GR","Naturtrail, technisch","schwer","4.4","518","",""],["Nagens Trail (693)","Flims Laax","Flims","GR","Enduro-Trail","mittel–schwer","5.2","585","FlemX ab Nagens Sura","flowiger Start, dann Wurzeln und Steine"],["Green Valley Trail","Flims Laax","Flims","GR","Trail","","2.2","245","",""],["Foppa Trail","Flims Laax","Flims","GR","Flowtrail","leicht (grün)","3.5","330","FlemX","für Familien und Einsteiger"],["Vorab Trail","Flims Laax","Laax","GR","Alpiner Trail","schwer","2.31","294","Bahn bis Vorab (2571 m)","felsige Abfahrten"],["Olympia Flow Trail","Engadin","St. Moritz","GR","Flowtrail","mittel","4.2","465","Bahnen bis Corviglia","über die Olympia-Piste 1948 nach Chantarella"],["WM Flow Trail","Engadin","St. Moritz","GR","Flowtrail","mittel","3.6","277","Bahnen bis Corviglia","mit 360°-Kurve"],["Foppettas Flow Trail","Engadin","St. Moritz / Silvaplana (Champfèr)","GR","Flowtrail","mittel","","","","Wellen und Kurven im Wald"],["Marmotta Flow Trail","Engadin","Celerina","GR","Flowtrail","S1 – mittel (OSM)","2.30","166","Bahn Marguns/Corviglia",""],["Albula Trail","Engadin","","GR","Trail","","8","625","",""],["Gotschna Freeride","Davos Klosters","Klosters","GR","Freeride-Strecke","schwer","3.70","590","Gotschnabahn",""],["Bikepark Färich – Tableline","Davos Klosters","Davos","GR","Bikepark-Strecke","leicht","","","","Davos Adventure Park"],["Bikepark Färich – Dirtline","Davos Klosters","Davos","GR","Dirtline","mittel–schwer","","","","mit Gaps"],["Alps Epic Trail: Jakobshorn – Sertig","Davos Klosters","Davos","GR","Alpiner Trail","","","","Jakobshornbahn",""],["Alps Epic Trail: Sertig – Äbirügg","Davos Klosters","Davos","GR","Alpiner Trail","","","","",""],["Alps Epic Trail: Rinerhorn – Monstein","Davos Klosters","Davos","GR","Alpiner Trail","","","","Rinerhornbahn",""],["Alps Epic Trail: Monstein – Wiesen","Davos Klosters","Davos","GR","Alpiner Trail","","","","",""],["Alps Epic Trail: Wiesen – Filisur","Davos Klosters","Davos / Bergün Filisur","GR","Alpiner Trail","","","","",""],["Grüensee Trail","Davos Klosters","Davos","GR","Trail","","","","",""],["Chalbersäss","Davos Klosters","Klosters","GR","Trail","","","","",""],["Bolgen Trail","Davos Klosters","Davos","GR","Trail","S1 – mittel (OSM)","0.58","86","",""],["Guraschluecht","Davos Klosters","Bergün Filisur","GR","Trail","","","","",""],["Verbier Bikepark (9 Strecken, grün bis schwarz)","Wallis","Val de Bagnes (Verbier)","VS","Bikepark","alle Niveaus","","880","Bahnen ab Verbier/Le Châble","700–880 Hm pro Abfahrt"],["Bortabitche","Wallis","Val de Bagnes (Verbier)","VS","Bikepark-Strecke","mittel (rot)","1","","Chaux-Express",""],["Rôdze","Wallis","Val de Bagnes (Verbier)","VS","Bikepark-Strecke","","","","Chaux-Express",""],["Tsopu","Wallis","Val de Bagnes (Verbier)","VS","Bikepark-Strecke","mittel (blau)","","","",""],["Flowtrail Tsenelle La Chaux","Wallis","Val de Bagnes (Verbier)","VS","Flowtrail","","","","",""],["Tire's Fire","Wallis","Val de Bagnes (Verbier)","VS","Bikepark-Strecke","schwer","","","",""],["Woooohhh","Wallis","Val de Bagnes (Verbier)","VS","Bikepark-Strecke","schwer","","","",""],["Chôtatai (Flowtrail La Tzoumaz)","Wallis","Riddes (La Tzoumaz)","VS","Flowtrail","mittel (blau)","5","","Bahn Savoleyres","durch Nadelwald nach La Tzoumaz"],["Champéry – Coupe du Monde","Portes du Soleil – Champéry/Morgins","Champéry","VS","Downhill (Weltcup)","schwer (schwarz)","","","Bahn Champéry–Croix de Culet","legendäre Weltcup-Strecke"],["Champéry – Chevreuil","Portes du Soleil – Champéry/Morgins","Champéry","VS","Bikepark-Strecke","","","","",""],["Les Crosets – Crosets","Portes du Soleil – Champéry/Morgins","Val-d'Illiez (Les Crosets)","VS","Bikepark-Strecke","","","","",""],["Les Crosets – Grand-Conche","Portes du Soleil – Champéry/Morgins","Val-d'Illiez (Les Crosets)","VS","Bikepark-Strecke","","","","",""],["Les Crosets – Loquet","Portes du Soleil – Champéry/Morgins","Val-d'Illiez (Les Crosets)","VS","Bikepark-Strecke","","","","",""],["Les Crosets – Sundance","Portes du Soleil – Champéry/Morgins","Val-d'Illiez (Les Crosets)","VS","Bikepark-Strecke","","","","",""],["Bikepark Crans-Montana (3 Strecken blau/rot/schwarz)","Wallis","Crans-Montana","VS","Bikepark","alle Niveaus","","800","Bahn Crans–Cry d'Er",""],["Flowtrail Arnouva","Wallis","Crans-Montana","VS","Flowtrail","","","","",""],["Flowtrail Crans-Montana – Sierre","Wallis","Crans-Montana / Sierre","VS","Flowtrail","","","","",""],["Vast & Furious","Wallis","Bellwald","VS","Flowtrail","S1 – mittel (OSM)","4.07","421","Sessellift Bellwald",""],["Flowtrail Forest Bump","Wallis","Bellwald","VS","Flowtrail","leicht–mittel","3.84","372","ab Mittelstation Fleschen","Kurven, Wellen, kleine Sprünge"],["Lord of the Rims","Wallis","Bellwald","VS","Bikepark-Strecke","","","","",""],["Into the Wild","Wallis","Bellwald","VS","Bikepark-Strecke","S2 – anspruchsvoll (OSM)","2.71","300","",""],["Moos Flowtrail (D1)","Wallis","Zermatt","VS","Flowtrail","leicht","1.3","","","von Furi nach Zermatt"],["Sunnegga Trail","Wallis","Zermatt","VS","Flowtrail","leicht (blau)","6.3","500","Sunnegga-Bahn",""],["Blauherd Trail","Wallis","Zermatt","VS","Flowtrail","S2 – anspruchsvoll (OSM)","0.83","82","",""],["Riffelberg Trail","Wallis","Zermatt","VS","Flowtrail","S1 – mittel (OSM)","3.70","336","Gornergrat-Bahn",""],["Flowtrail Grächen (Sisu)","Wallis","Grächen","VS","Flowtrail","mittel","5","","Hannigalpbahn","Start auf 2124 m"],["Mattsand Enduro","Wallis","Grächen / St. Niklaus","VS","Enduro-Route","schwer","","","","schmale, teils ungesicherte Singletrails"],["Trift Flowtrail","Wallis","Saas-Grund","VS","Flowtrail","","","","",""],["Deleeschi-Flow","Wallis","Leukerbad","VS","Flowtrail","","","","",""],["Jales-Flow","Wallis","Leukerbad","VS","Flowtrail","","","","",""],["Blausee Trail","Wallis","Bettmeralp","VS","Flowtrail","S2 – anspruchsvoll (OSM)","3.42","271","",""],["Flowtrail Wurzenbord","Wallis","Bettmeralp","VS","Flowtrail","","","","",""],["Loichi-Trail Lauchernalp","Wallis","Wiler (Lötschental)","VS","Flowtrail","","","","",""],["Family Trail Vercorin","Wallis","Chalais (Vercorin)","VS","Flowtrail","leicht","","","",""],["Flowtrail Crêt du Midi","Wallis","Chalais (Vercorin)","VS","Flowtrail","","","","",""],["Flowtrail Alpage","Wallis","Nendaz","VS","Flowtrail","","","","",""],["Bikepark St-Luc","Wallis","Anniviers (St-Luc)","VS","Bikepark","","","","",""],["Parmili Trail","Wallis","Visperterminen","VS","Trail","","","","",""],["Leysin Bike Park (6 Strecken)","Waadt","Leysin","VD","Bikepark","mittel–schwer","","700","Bahn La Berneuse","grüne Einsteigerstrecke für 2027 geplant"],["Les 3 Tours","Waadt","Leysin","VD","Downhill (ehem. Weltcup)","schwer","","","Bahn La Berneuse",""],["Nérine","Waadt","Leysin","VD","Downhill","schwer","","","Bahn La Berneuse","ehem. Strecke der Schweizer DH-Meisterschaft"],["DH Grand Chamossaire","Waadt","Ollon (Villars)","VD","Downhill","mittel–schwer","","","Zug Villars–Bretaye","Flow und technische Passagen"],["Flowtrail Les Chaux","Waadt","Gryon","VD","Flowtrail","leicht–mittel","","","Gondel Gryon","verspielt"],["Modzon Flow Trail (801)","Freiburg","Gruyères (Moléson)","FR","Flowtrail","leicht–mittel","3.12","300","Standseilbahn bis Plan-Francey, dann Sessellift",""],["Poya Flow Trail (802)","Freiburg","Gruyères (Moléson)","FR","Flowtrail","leicht–mittel","3.23","250","Standseilbahn bis Plan-Francey, dann Sessellift",""],["Tché Don Enduro Trail (804)","Freiburg","Gruyères (Moléson)","FR","Enduro-Trail","schwer","2.045","300","Standseilbahn bis Plan-Francey, dann Sessellift",""],["Bike Flowtrail Schwarzsee","Freiburg","Plaffeien (Schwarzsee)","FR","Flowtrail","leicht","","","Kaisereggbahnen","für Familien und Einsteiger"],["BSO Bike Park Plaffeien","Freiburg","Plaffeien","FR","Bikepark","","","","",""],["Berra Bike Park","Freiburg","","FR","Bikepark","","","","",""],["Zugerberg Trail","Zentralschweiz","Zug","ZG","Flowtrail mit Varianten","mittel","2.2","","Zugerbergbahn","Anlieger, Sprünge, Wallrides, Chicken-Lines (2.1–2.3 km)"],["Flowtrail Jochpass – Trübsee","Zentralschweiz","Engelberg","OW","Flowtrail","mittel","","","Titlis-Bahnen","gebaut von den Lenzerheide-Trailbauern"],["Gerschni Trail","Zentralschweiz","Engelberg","OW","Trail","","","","Titlis-Bahnen",""],["Hells Bells Trail","Zentralschweiz","Engelberg","OW","Trail","schwer","","","Titlis-Bahnen",""],["Wood Trail (Natural Bikepark Emmetten)","Zentralschweiz","Emmetten","NW","Skills-Trail","","","","",""],["BlueSalamander","Ostschweiz","Flums","SG","Bikepark-Strecke","leicht (blau)","3.75","346","Prodalp-Express",""],["BlueBunny","Ostschweiz","Flums","SG","Bikepark-Strecke","leicht (blau)","","","Prodalp-Express",""],["RedFox","Ostschweiz","Flums","SG","Bikepark-Strecke","mittel (rot)","3.38","352","Prodkamm-Sessellift",""],["RedRock","Ostschweiz","Flums","SG","Bikepark-Strecke","mittel (rot)","0.85","95","Prodkamm-Sessellift",""],["Flowtrail Schwammhöhe – Glarus","Ostschweiz","Glarus","GL","Flowtrail","mittel","","","","sehr gepflegt, viele Kurven"],["Waldegg Trail","Ostschweiz","St. Gallen","SG","Trail mit Sprüngen","","","","",""],["Antennentrail (Biketrail Triemli)","Zürich","Zürich","ZH","Trail","mittel (rot)","3.3","359","Schlittelweg ab Triemli","Anlieger, Sprünge, Wallride"],["Höcklertrail","Zürich","Zürich","ZH","Trail","","","","",""],["Üetliberg Grattrail","Zürich","Zürich","ZH","Trail","","","","",""],["Biketrail Adlisberg Rot","Zürich","Zürich","ZH","Trail","mittel–schwer","","","","flach beginnend, dann anspruchsvoll"],["Zürichberg Pumptrack-Trail","Zürich","Zürich","ZH","Pumptrack-Trail","leicht","","","",""],["Endless Trail Sissach","Nordwestschweiz","Sissach / Böckten","BL","Downhill-/Flowtrail","mittel–schwer","","","","Jumpline mit Tables, ganzjährig fahrbar"],["Chüllerweg Trail","Nordwestschweiz","Sissach","BL","Trail","leicht","","","","familienfreundlich"],["Monte Tamaro DH","Tessin","Monteceneri (Rivera)","TI","Downhill","schwer","","","Seilbahn Rivera–Alpe Foppa","ehem. IXS-Europacup-Strecke"],["Tamaro Cruiser","Tessin","Monteceneri (Rivera)","TI","Trail","","","","",""],["Capriasca Bike Park","Tessin","Capriasca (Tesserete)","TI","Bikepark","leicht–mittel","","","","für Familien"],["The Flow Line (Lugano)","Tessin","Lugano","TI","Flowtrail","","","","",""],["Nara Bike Park","Tessin","Blenio","TI","Bikepark","","","","",""],["Géant (Morgins)","Portes du Soleil – Champéry/Morgins","Troistorrents (Morgins)","VS","Bikepark-Strecke","leicht (Anfänger)","","","Téléski du Géant","mit Bike Skills Zone"],["Sektor La Foilleuse (Morgins)","Portes du Soleil – Champéry/Morgins","Troistorrents (Morgins)","VS","Bikepark-Strecken","mittel–schwer","","","TS La Foilleuse","bekannt für technische Strecken"],["Vink Line (unterer Teil)","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","leicht (grün)","1.2","300","TS Pierre-Longue / Rochassons",""],["Vink Line (mittlerer Teil)","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","mittel (blau)","1.8","300","TS Pierre-Longue / Rochassons","flüssig und verspielt, ab Plaine Dranse"],["Vink Line (oberer Teil)","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","schwer (rot)","","","TS Pierre-Longue / Rochassons","von Nico Vink geshaped, mit «Road Gap»"],["People","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","mittel (blau)","2.5","360","TS Pierre-Longue / Rochassons",""],["Serpentine","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","mittel (blau)","3","360","TS Pierre-Longue / Rochassons","sehr viele Kurven, Zugang zur Shore-Zone"],["Panoramic","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","mittel (blau)","2.8","300","TS Pierre-Longue / Rochassons","seit 2005, 2019 neu geshaped"],["Fluid","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","mittel (blau)","2.5","360","TS Pierre-Longue / Rochassons","Zugang über People oder Vink Line"],["Dré dans l'Pentu","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","schwer (schwarz)","2.5","360","TS Pierre-Longue / Rochassons",""],["Gueps","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","schwer (schwarz)","2.5","360","TS Pierre-Longue / Rochassons","technisch"],["Zougouloukata","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","sehr schwer (schwarz)","1","150","TS Pierre-Longue / Rochassons",""],["Bike Patrol","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","schwer (schwarz)","2.5","360","TS Pierre-Longue / Rochassons",""],["Komatrautrail","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","schwer (schwarz)","3","360","TS Pierre-Longue / Rochassons",""],["Châ Nada","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke mit Shore","schwer (schwarz)","2","250","TS Pierre-Longue / Rochassons","Shore-Zone, nur für Geübte"],["Ric & Rac","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","schwer","","","TS Pierre-Longue / Rochassons","airy"],["Vorachatak","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","schwer","","","TS Rochassons","airy"],["The Flash","Portes du Soleil – Châtel","Châtel","F (74)","Singletrail","mittel–schwer (rot)","","","","Waldstück zwischen Serpentine und People"],["Haute Tension","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","","","","",""],["Eterlou","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","","","","",""],["Coup d'Fouet","Portes du Soleil – Châtel","Châtel","F (74)","Bikepark-Strecke","","","","",""],["Air Voltage","Portes du Soleil – Châtel","Châtel","F (74)","Jumpline","schwer","","","",""],["Piste des Écureuils","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","4.9","450","Chavannes Express / Nauchets",""],["The Shore","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","1.8","270","Chavannes Express / Nauchets",""],["La Crête des Nauchets","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","0.6","50","Nauchets Express",""],["Tomahawk","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","1.1","110","Chavannes Express / Nauchets",""],["Triple 8","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","mittel (blau)","2.2","245","Nauchets Express","vielseitig, Alp und Wald"],["L'Arpette","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","2.1","230","Chavannes Express / Nauchets",""],["Coaching Track","Portes du Soleil – Les Gets","Les Gets","F (74)","Übungsstrecke","leicht","1.5","150","Chavannes Express","zum Lernen"],["Les Gets village (Verbindung)","Portes du Soleil – Les Gets","Les Gets","F (74)","Verbindungsstrecke","","3.2","240","",""],["Free Ride du Canyon","Portes du Soleil – Les Gets","Les Gets","F (74)","Freeride-Strecke","","1","170","Gondel Mont Chéry",""],["L'Ellipse Line","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","sehr schwer (Elite)","1","100","Gondel Mont Chéry","spektakuläre Sprung-Line"],["Airlines","Portes du Soleil – Les Gets","Les Gets","F (74)","Jumpline","","1","110","Nauchets Express","die Jumpline von Les Gets"],["4X (Four Cross)","Portes du Soleil – Les Gets","Les Gets","F (74)","4X-Strecke","","0.7","80","",""],["Jump Park des Nauchets","Portes du Soleil – Les Gets","Les Gets","F (74)","Jump Park","","0.6","105","Nauchets Express",""],["Le Canyon","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","","","Gondel Mont Chéry","Sektor Mont Chéry, technisch"],["Dans L'Gaz","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","","","",""],["Roue Libre","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","","","",""],["Le Vion-Net","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","","","",""],["L'Encape","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","","","",""],["Piste des Biquettes","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","","","",""],["La Déjantée","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","","","Gondel Mont Chéry",""],["Les Platons","Portes du Soleil – Les Gets","Les Gets","F (74)","Bikepark-Strecke","","","","Gondel Mont Chéry",""],["Retour Morzine","Portes du Soleil – Morzine","Morzine","F (74)","Rückweg ins Dorf","","6.5","630","Gondel Pleney",""],["Atray","Portes du Soleil – Morzine","Morzine","F (74)","Bikepark-Strecke","mittel (blau)","2.9","320","Gondel Pleney",""],["Twisty","Portes du Soleil – Morzine","Morzine","F (74)","Bikepark-Strecke","","4.4","500","Gondel Pleney",""],["Chevreuil","Portes du Soleil – Morzine","Morzine","F (74)","Bikepark-Strecke","mittel (blau)","1.7","230","TS Charniaz","Verbindung Pleney–Charniaz Richtung Les Gets"],["Super 8","Portes du Soleil – Morzine","Morzine","F (74)","Bikepark-Strecke","mittel–schwer (rot)","2.5","470","Gondel Pleney","früher «rote Piste», mit Romain Paulhan neu gebaut"],["Mainline","Portes du Soleil – Morzine","Morzine","F (74)","Bikepark-Strecke","","2.3","430","Gondel Pleney",""],["La Noire de Morzine","Portes du Soleil – Morzine","Morzine","F (74)","Downhill","schwer (schwarz)","3.2","","Gondel Pleney","ikonische schwarze Strecke"],["Repeat","Portes du Soleil – Morzine","Morzine","F (74)","Bikepark-Strecke","","3.7","351","",""],["Woodride","Portes du Soleil – Morzine","Morzine","F (74)","Bikepark-Strecke","","1.45","250","",""],["Legal 1.0","Portes du Soleil – Morzine","Morzine","F (74)","Bikepark-Strecke","","0.4","96","",""],["Chill Con Carne","Portes du Soleil – Avoriaz","Morzine (Avoriaz)","F (74)","Jumpline","mittel–schwer (rot)","","","TS Séraussaix","17 Kicker, maschinengebaut"],["Stand High Patrol","Portes du Soleil – Avoriaz","Morzine (Avoriaz)","F (74)","Bikepark-Strecke","","","","TS Séraussaix",""],["Soylent Green","Portes du Soleil – Avoriaz","Morzine (Avoriaz)","F (74)","Bikepark-Strecke","","","","TS Séraussaix",""],["Alpage","Portes du Soleil – Avoriaz","Morzine (Super Morzine)","F (74)","Bikepark-Strecke","leicht (grün)","","","TS Zore / Gondel Super Morzine",""],["Tutti Frutti","Portes du Soleil – Avoriaz","Morzine (Super Morzine)","F (74)","Bikepark-Strecke","","","","TS Zore",""],["Cap Canaveral","Portes du Soleil – Avoriaz","Morzine (Super Morzine)","F (74)","Bikepark-Strecke","","","","TS Zore",""],["S'Cool Zone","Portes du Soleil – Avoriaz","Morzine (Super Morzine)","F (74)","Übungsstrecke","leicht","","","TS Zore",""],["Hattock","Portes du Soleil – Avoriaz","Morzine (Super Morzine)","F (74)","Bikepark-Strecke","","","","TS Zore",""],["Da Trail","Portes du Soleil – Avoriaz","Morzine (Super Morzine)","F (74)","Bikepark-Strecke","","","","TS Zore",""],["Racine Carrée","Portes du Soleil – Avoriaz","Morzine (Super Morzine)","F (74)","Bikepark-Strecke","","","","TS Zore",""],["Fourmiz","Portes du Soleil – Avoriaz","Morzine (Avoriaz)","F (74)","Bikepark-Strecke","","","","TS Proclou",""],["Walibi","Portes du Soleil – Avoriaz","Morzine (Avoriaz)","F (74)","Bikepark-Strecke","","","","TS Proclou",""],["Goupil","Portes du Soleil – Avoriaz","Morzine (Avoriaz)","F (74)","Bikepark-Strecke","","","","TS Proclou",""],["Bleue des Brochaux","Portes du Soleil – Avoriaz","Montriond (Les Lindarets)","F (74)","Bikepark-Strecke","mittel (blau)","","","Sektor Lindarets",""],["Coupe de France","Portes du Soleil – Avoriaz","Montriond (Les Lindarets)","F (74)","Downhill","schwer","","","Sektor Lindarets","technischster Sektor von Avoriaz"],["Dans la Forêt","Portes du Soleil – Avoriaz","Montriond (Les Lindarets)","F (74)","Bikepark-Strecke","","","","Sektor Lindarets",""],["Cabane aux Gardes","Portes du Soleil – Avoriaz","Montriond (Les Lindarets)","F (74)","Bikepark-Strecke","","","","Sektor Lindarets",""],["The Goat","Portes du Soleil – Avoriaz","Montriond (Les Lindarets)","F (74)","Bikepark-Strecke","","","","Sektor Lindarets",""],["Chesery","Portes du Soleil – Avoriaz","Montriond (Chaux Fleurie)","F (74)","Bikepark-Strecke","","","","TS Chaux Fleurie","Verbindung Richtung Châtel"],["Uphill Flow","Portes du Soleil – Avoriaz","Morzine (Avoriaz)","F (74)","Enduro-/E-Bike-Trail (bergauf)","mittel","3","","Sektor Proclou","134 Hm bergauf"],["Tour VTT des Portes du Soleil","Portes du Soleil","12 Orte (CH/F)","VS / F (74)","Rundtour","mittel–schwer","80","","22 Bahnen","Rundtour durch alle 12 Orte, rote Pfeile"]];
+const DIFFS=['leicht','mittel','schwer','sehr schwer'];
+const TTYPES=['Flowtrail','Singletrail','Bikepark-Strecke','Jumpline','Downhill','Enduro','Tour','Pumptrack','Hometrail','Anderes'];
+const KTS=['AG','AI','AR','BE','BL','BS','FR','GE','GL','GR','JU','LU','NE','NW','OW','SG','SH','SO','SZ','TG','TI','UR','VD','VS','ZG','ZH','F (74)','I','A','D'];
+const hasLoc=t=>t&&t.lat!==''&&t.lat!=null&&isFinite(+t.lat);
+function difCls(x){x=String(x||'').toLowerCase();return /sehr schwer|schwarz|elite/.test(x)?'d4':/schwer|rot/.test(x)?'d3':/mittel|blau/.test(x)?'d2':/leicht|grün|anfänger/.test(x)?'d1':''}
+const mapsQ=t=>hasLoc(t)?t.lat+','+t.lon:[t.name,t.ort,/^F/.test(t.kanton||'')?'France':'Schweiz'].filter(Boolean).join(' ');
+const mapsUrl=t=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapsQ(t));
+const routeUrl=t=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(mapsQ(t));
+function tdbObj(i){const r=TDB[i];return r&&{bi:i,name:r[0],region:r[1],ort:r[2],kanton:r[3],typ:r[4],schw:r[5],km:r[6],hm:r[7],zugang:r[8],notiz:r[9]}}
+function parseLoc(x){x=String(x||'');let m=null;
+ try{x=decodeURIComponent(x)}catch{}
+ m=x.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||x.match(/[?&](?:q|query|ll|destination|center)=(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/i)||x.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||x.match(/(-?\d{1,2}[.,]\d{3,})\s*[,;\s]\s*(-?\d{1,3}[.,]\d{3,})/);
+ if(!m)return null;const a=num(m[1]),b=num(m[2]);if(!isFinite(a)||!isFinite(b)||Math.abs(a)>90||Math.abs(b)>180)return null;
+ return{lat:+a.toFixed(6),lon:+b.toFixed(6)}}
+function trailCard(t,act,key){
+ const facts=[t.km!==''&&t.km!=null&&isFinite(num(t.km))?fnum(num(t.km))+' km':'',t.hm?'↓ '+t.hm+' Hm':''].filter(Boolean).join(' · ');
+ return `<button class="tr" data-act="${act}" data-id="${esc(key)}"><h3>${hasLoc(t)?ICON.trails:''}${esc(t.name)}</h3><div class="meta">${esc([t.ort,t.kanton].filter(Boolean).join(', '))}</div><div class="tags">${t.schw?`<span class="dif ${difCls(t.schw)}">${esc(t.schw)}</span>`:''}${t.typ?`<span class="c">${esc(t.typ)}</span>`:''}${facts?`<span class="c">${esc(facts)}</span>`:''}</div></button>`}
+function viewTrails(){
+ return `<div class="filters" role="group" aria-label="Liste wählen"><button class="chip" data-act="tm" data-v="mine" aria-pressed="${S.tm==='mine'}">Meine Trails (${S.trails.length})</button><button class="chip" data-act="tm" data-v="all" aria-pressed="${S.tm==='all'}">Trail-Liste (${TDB.length})</button></div>
+ <label class="srch"><span class="vh">Trails suchen</span><input type="search" id="tq" value="${esc(S.tq)}" placeholder="Suchen: Name, Gemeinde, Kanton …" autocomplete="off" enterkeyhint="search"></label><div id="tlist">${trailList()}</div>`}
+function trailList(){
+ const q=S.tq.trim().toLowerCase();const hit=t=>!q||[t.name,t.ort,t.kanton,t.region,t.typ].join(' ').toLowerCase().includes(q);
+ if(S.tm==='mine'){
+  if(!S.trails.length)return `<div class="empty"><h2>Noch keine eigenen Trails</h2><p class="mut">Erfasse Trails, die nicht in der Liste sind – am besten direkt beim Einstieg mit dem Standort-Pin. Später öffnest du ihn mit einem Tipp in Google Maps.</p><div class="acts"><button class="btn pri" data-act="fab">Ersten Trail erfassen</button><button class="btn" data-act="tm" data-v="all">Trail-Liste ansehen</button></div></div>`;
+  const l=[...S.trails].filter(hit).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  return l.length?l.map(t=>trailCard(t,'tmine',t.id)).join(''):'<p class="mut">Kein eigener Trail passt zur Suche.</p>'}
+ const l=TDB.map((r,i)=>tdbObj(i)).filter(hit).sort((a,b)=>a.region.localeCompare(b.region,'de')||a.name.localeCompare(b.name,'de'));
+ if(!l.length)return '<p class="mut">Nichts gefunden. Fehlt ein Trail? Tipp auf + und erfasse ihn selbst.</p>';
+ let h='',rg=null;l.forEach(t=>{if(t.region!==rg){rg=t.region;h+=`<h3 class="rg">${esc(rg)}</h3>`}h+=trailCard(t,'tdb',t.bi)});return h}
+function trailSheet(t){if(!t)return;const own=t.bi==null;
+ const here=[];S.bikes.forEach(b=>(b.setups||[]).forEach(s=>{if(String(s.ort||'').trim().toLowerCase()===t.name.trim().toLowerCase())here.push([b,s])}));
+ here.sort((x,y)=>String(y[1].datum).localeCompare(String(x[1].datum)));
+ const row=(k,v)=>v!==''&&v!=null?`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`:'';
+ const loc=hasLoc(t)?`<div class="locbox"><b>Standort</b><div class="locv"><span class="co">${esc(t.lat)}, ${esc(t.lon)}</span>${t.acc?` <span class="mut">± ${esc(t.acc)} m</span>`:''}<div class="acts"><a class="btn pri" href="${esc(mapsUrl(t))}" target="_blank" rel="noopener">In Google Maps</a><a class="btn" href="${esc(routeUrl(t))}" target="_blank" rel="noopener">Route</a></div></div></div>`
+  :`<div class="locbox"><b>Standort</b><p class="mut" style="margin:0;font-size:14px">${own?'Noch kein Pin gespeichert.':'Für diesen Trail gibt es keine Koordinaten. Google Maps sucht nach dem Namen – das klappt nicht immer.'}</p><div class="locv"><div class="acts">${own?`<button class="btn pri" data-act="tedit" data-id="${esc(t.id)}">Pin ergänzen</button>`:''}<a class="btn" href="${esc(mapsUrl(t))}" target="_blank" rel="noopener">In Maps suchen</a></div></div></div>`;
+ openSheet(`<header><h2>${esc(t.name)}</h2><p>${esc([t.ort,t.kanton,t.region].filter(Boolean).join(' · '))}</p></header><div class="body">${loc}
+ <dl class="facts">${row('Typ',t.typ)}${row('Schwierigkeit',t.schw)}${row('Länge',t.km?fnum(num(t.km))+' km':'')}${row('Höhenmeter',t.hm?t.hm+' Hm abwärts':'')}${row('Zugang',t.zugang)}${row('Erfasst',fmtD(t.datum))}</dl>
+ ${t.notiz?`<p class="note">${esc(t.notiz)}</p>`:''}
+ <h3 class="rg">Deine Setups hier (${here.length})</h3>${here.length?`<div class="here">${here.slice(0,8).map(([b,s])=>`<button data-act="edit" data-b="${esc(b.id)}" data-s="${esc(s.id)}">${esc(s.name||'Setup')}<small>${esc(bname(b)+' · '+fmtD(s.datum))}</small></button>`).join('')}</div>`:'<p class="mut" style="font-size:14px;margin:0">Noch keins. Setups mit genau diesem Trail-Namen unter «Ort / Trail» erscheinen hier.</p>'}
+ <div class="col2"><button class="btn pri" data-act="tbike" data-n="${esc(t.name)}">Bike einstellen</button><button class="btn" data-act="tsug" data-n="${esc(t.name)}" data-e="${einsOf(t)}">Vorschlagen</button></div><p class="mut" style="font-size:13px;margin:6px 2px 0">«Bike einstellen» übernimmt dein aktuelles Setup – du änderst nur die Werte. «Vorschlagen» rechnet nach Herstellerangaben, Wetter und Jahreszeit.</p>
+ </div><footer>${own?`<button class="btn dng" data-act="tdel" data-id="${esc(t.id)}">Löschen</button><button class="btn pri" data-act="tedit" data-id="${esc(t.id)}">Bearbeiten</button>`:`<button class="btn" data-act="close">Schliessen</button><button class="btn pri" data-act="tadopt" data-id="${t.bi}">Zu meinen Trails</button>`}</footer>`)}
+function trailForm(id,preset){
+ const t=id?clone(S.trails.find(x=>x.id===id)):{...(preset||{}),bi:undefined};
+ const gem=[...new Set([...S.trails.map(x=>x.ort),...TDB.map(r=>r[2])].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+ const sel=(nm,list,v)=>`<select name="${nm}"><option value="">–</option>${list.map(x=>opt(x,v)).join('')}${v&&!list.includes(v)?opt(v,v):''}</select>`;
+ openSheet(`<header><h2>${id?'Trail bearbeiten':'Neuer Trail'}</h2>${preset?'<p>Aus der Trail-Liste übernommen – ergänze den Pin.</p>':''}</header><div class="body"><form id="tf" data-id="${esc(id||'')}"><div class="fg">
+ <label class="w">Name<input name="name" value="${esc(t.name||'')}" placeholder="z. B. Hometrail Magglingen" autocomplete="off"></label>
+ <div class="w locbox"><b>Standort-Pin (Einstieg)</b><div class="locv" id="locv"></div>
+  <button type="button" class="btn pri wide" data-act="gps">Aktuellen Standort übernehmen</button>
+  <label>oder Google-Maps-Link / Koordinaten einfügen<input name="loc" placeholder="z. B. 47.1612, 7.2345" autocomplete="off"></label>
+  <span class="hint" id="lochint"></span>
+  <input type="hidden" name="lat" value="${esc(t.lat??'')}"><input type="hidden" name="lon" value="${esc(t.lon??'')}"><input type="hidden" name="acc" value="${esc(t.acc??'')}"></div>
+ <label>Gemeinde / Ort<input name="ort" list="dl-gem" value="${esc(t.ort||'')}" autocomplete="off"><datalist id="dl-gem">${gem.map(g=>`<option value="${esc(g)}">`).join('')}</datalist></label>
+ <label>Kanton / Land${sel('kanton',KTS,t.kanton||'')}</label>
+ <label>Typ${sel('typ',TTYPES,t.typ||'')}</label>
+ <label>Schwierigkeit${sel('schw',DIFFS,t.schw||'')}</label>
+ <label>Länge (km)<input name="km" value="${esc(t.km||'')}" inputmode="decimal" placeholder="optional"></label>
+ <label>Höhenmeter ab<input name="hm" value="${esc(t.hm||'')}" inputmode="numeric" placeholder="optional"></label>
+ <label class="w">Notiz<textarea name="notiz" placeholder="Einstieg, Parkplatz, Besonderheiten …">${esc(t.notiz||'')}</textarea></label>
+ </div></form></div><footer><button class="btn" data-act="close">Abbrechen</button><button class="btn pri" data-act="savetrail">Speichern</button></footer>`);
+ showLoc()}
+function showLoc(){const f=$('tf');if(!f)return;const t={lat:f.elements.lat.value,lon:f.elements.lon.value};
+ $('locv').innerHTML=hasLoc(t)?`<span class="co">${esc(t.lat)}, ${esc(t.lon)}</span>${f.elements.acc.value?` <span class="mut">± ${esc(f.elements.acc.value)} m</span>`:''}<div class="acts"><a class="btn sm" href="${esc(mapsUrl(t))}" target="_blank" rel="noopener">Auf Karte prüfen</a><button type="button" class="btn sm" data-act="locclr">Pin entfernen</button></div>`:'<span class="mut">Noch kein Pin.</span>'}
+function setLoc(lat,lon,acc){const f=$('tf');if(!f)return;f.elements.lat.value=lat;f.elements.lon.value=lon;f.elements.acc.value=acc;if(lat==='')f.elements.loc.value='';showLoc()}
+function locInput(v){const h=$('lochint');v=v.trim();if(!v){h.textContent='';return}
+ const p=parseLoc(v);
+ if(p){setLoc(p.lat,p.lon,'');h.textContent='Koordinaten erkannt ✓';h.style.color='var(--ok)';return}
+ h.style.color='var(--warn)';
+ h.textContent=/goo\.gl|maps\.app/i.test(v)?'Kurzlinks kann die App nicht lesen. In Google Maps lange auf die Stelle drücken, dann die Zahlen oben im Suchfeld kopieren und hier einfügen.':'Keine Koordinaten gefunden.'}
+function gps(){const b=document.querySelector('#tf [data-act=gps]');const h=$('lochint');
+ if(!navigator.geolocation){h.textContent='Dieses Gerät liefert keinen Standort.';return}
+ b.disabled=true;b.textContent='Suche GPS …';h.textContent='';
+ navigator.geolocation.getCurrentPosition(p=>{if(!$('tf'))return;setLoc(+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6),Math.round(p.coords.accuracy));b.disabled=false;b.textContent='Standort neu messen';
+   if(p.coords.accuracy>50){h.style.color='var(--warn)';h.textContent='Ungenau (± '+Math.round(p.coords.accuracy)+' m). Warte kurz im Freien und miss nochmals.'}else{h.style.color='var(--ok)';h.textContent='Standort gespeichert ✓'}},
+  err=>{if(!$('tf'))return;b.disabled=false;b.textContent='Aktuellen Standort übernehmen';h.style.color='var(--warn)';
+   h.textContent=err.code===1?'Standort ist blockiert. Chrome: Schloss links neben der Adresse → Berechtigungen → Standort erlauben. Installierte App: Symbol lange drücken → App-Info → Berechtigungen → Standort.':err.code===3?'Kein GPS-Signal in 30 s. Geh ins Freie und versuch es nochmals.':'Standort nicht verfügbar. Ist GPS (Standort) am Handy eingeschaltet?'},
+  {enableHighAccuracy:true,timeout:30000,maximumAge:0})}
+function saveTrail(){const f=$('tf');const E=f.elements;const name=E.name.value.trim();
+ if(!name){toast('Gib dem Trail einen Namen');E.name.focus();return}
+ if(E.loc.value.trim()&&!hasLoc({lat:E.lat.value})){toast('Die eingefügten Koordinaten sind ungültig');E.loc.focus();return}
+ const id=f.dataset.id;const old=id?S.trails.find(x=>x.id===id):null;
+ const t={id:id||uid(),name,ort:E.ort.value.trim(),kanton:E.kanton.value,typ:E.typ.value,schw:E.schw.value,km:E.km.value.trim().replace(',','.'),hm:E.hm.value.trim(),notiz:E.notiz.value.trim(),
+  lat:E.lat.value===''?'':+E.lat.value,lon:E.lon.value===''?'':+E.lon.value,acc:E.acc.value===''?'':+E.acc.value,datum:old?old.datum:today()};
+ const i=S.trails.findIndex(x=>x.id===t.id);if(i<0)S.trails.push(t);else S.trails[i]=t;
+ persist();S.view='trails';S.tm='mine';persistUI();closeSheet();render();toast(id?'Trail gespeichert':'Trail erfasst')}
+
+/* ---------- Bike einstellen & Setup-Vorschlag ---------- */
+const SEASONS=['Frühling','Sommer','Herbst','Winter'];
+const EINS=[['park','Bikepark / Sprünge'],['flow','Flowtrail'],['tech','Technisch / steil'],['tour','Tour / Hometrail']];
+const EINS_CAT={park:'Bikepark',flow:'Flowtrail',tech:'Technisch/steil',tour:'Tour'};
+const WETM={Trocken:0,Staubig:0,Feucht:-.05,Nass:-.1,Matsch:-.15,Schnee:-.2};
+const WETC={Trocken:0,Staubig:0,Feucht:0,Nass:1,Matsch:1,Schnee:1};
+const COLD={Sommer:0,Frühling:1,Herbst:1,Winter:2};
+function einsOf(t){const x=String((t&&t.typ)||'')+' '+String((t&&t.region)||'');return /bikepark|jump|downhill|4x|freeride|portes du soleil/i.test(x)?'park':/flow|pump/i.test(x)?'flow':/tour|rund|home|verbind/i.test(x)?'tour':'tech'}
+const seasonOf=d=>{const m=d?new Date(d+'T12:00:00').getMonth():new Date().getMonth();return m<2||m===11?'Winter':m<5?'Frühling':m<8?'Sommer':'Herbst'};
+function einsOfSetup(s){const c=(s&&s.cats)||[];return c.includes('Bikepark')?'park':c.includes('Flowtrail')?'flow':c.includes('Technisch/steil')?'tech':c.includes('Tour')?'tour':''}
+function lastGew(b){const o=b?ordered(b).reverse():[];const s=o.find(x=>num(x.gew)>0)||S.bikes.flatMap(x=>x.setups||[]).filter(x=>num(x.gew)>0).sort((x,y)=>String(y.datum).localeCompare(String(x.datum)))[0];return s?s.gew:''}
+function forkFam(s){const h=val(s,'gabel','hersteller'),m=String(val(s,'gabel','modell')),v=String(val(s,'gabel','version'));
+ if(/coil/i.test(m+' '+v))return{coil:1};
+ if(h==='Fox'){const src='Fox-Tabelle';if(m==='40')return{fox:1,a:.907,b:0,dc:1,src:'Fox 40 Tuning Guide'};if(m.startsWith('38'))return{fox:1,a:.93,b:19,src:src+' 38'};if(m.startsWith('36'))return{fox:1,a:.955,b:11.6,src:src+' 36'};if(/^3[24]/.test(m))return{fox:1,a:1,b:2,src:src+' 34'};return{fox:1,a:.955,b:11.6,src:src}}
+ if(h==='RockShox')return m==='BoXXer'?{rs:1,a:1.9,b:0,dc:1,est:1}:{rs:1,a:1,b:5,est:1};
+ return{a:1,b:5,est:1}}
+const clampN=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
+const r1=x=>Math.round(x),r05=x=>Math.round(x*20)/20,r25=x=>Math.round(x/25)*25;
+function propose(b,base,o){
+ const rows=[],notes=[];const kg=num(o.kg);const bkg=num(base&&base.gew);
+ const bc={ein:einsOfSetup(base)||'tour',wet:(base&&base.bed)||'Trocken',sea:base&&base.datum?seasonOf(base.datum):'Sommer'};
+ const eMod=(m,k)=>(m[o.ein]||0)-(m[bc.ein]||0);
+ const wD=(WETM[o.wet]||0)-(WETM[bc.wet]||0),wC=(WETC[o.wet]||0)-(WETC[bc.wet]||0),cD=COLD[o.sea]-COLD[bc.sea];
+ const ebike=/e-?bike|e-mtb/i.test(b.typ||'');
+ const add=(g,k,label,unit,step,v,why)=>{const cur=val(base,g,k);rows.push({g,k,label,unit,step,v:v===''||!isFinite(v)?'':String(v),cur,why:why.filter(Boolean).join(' · ')})};
+ const scaleKg=(v,why)=>{if(isFinite(kg)&&isFinite(bkg)&&bkg>0&&kg!==bkg){why.push(`an ${fnum(kg)} kg angepasst`);return v*kg/bkg}return v};
+ const clicks=(g,k,label,deltas)=>{const c=num(val(base,g,k));if(!isFinite(c))return;let d=0;const why=['aus deinem Setup'];deltas.forEach(([x,w])=>{if(x){d+=x;why.push(`${x>0?'+':'−'}${Math.abs(x)} ${w}`)}});add(g,k,label,'Klicks',1,clampN(c+d,0,30),why)};
+ // Gabel
+ const ff=forkFam(base);
+ const fsag=ff.dc?20:{park:15,flow:17,tech:20,tour:20}[o.ein];
+ if(!ff.coil){let why=[],p=num(val(base,'gabel','druck'));
+  if(isFinite(p)){why.push('aus deinem Setup');p=scaleKg(p,why)}
+  else if(isFinite(kg)){p=ff.a*kg+ff.b;why.push(ff.est?'Schätzwert – Tabelle auf der Gabel prüfen':'Startwert '+ff.src)}
+  const m=eMod({park:.04,flow:.02,tech:-.02,tour:0});if(isFinite(p)&&m){p*=1+m;why.push(`${m>0?'+':'−'}${Math.round(Math.abs(m)*100)} % für ${EINS_CAT[o.ein]}`)}
+  if(isFinite(p))add('gabel','druck','Luftdruck','psi',1,r1(p),why)}
+ {let r=num(val(base,'gabel','reb')),why=[];
+  if(isFinite(r))why.push('aus deinem Setup');else if(isFinite(kg)&&(ff.fox||ff.rs)){r=ff.fox?13-(kg-57)/4.5:16-(kg-57)/4;why.push(ff.fox?'Fox-Tabelle nach Gewicht':'RockShox-Richtwert nach Gewicht, ab ganz zu')}
+  let dd=0;
+  if(cD){const n=Math.min(2,Math.abs(cD));dd+=Math.sign(cD)*n;why.push(cD>0?`+${n} schneller wegen Kälte (Öl zäher)`:`−${n} langsamer (wärmer)`)}
+  if(wC){dd-=wC;why.push(wC>0?'−1 langsamer für Grip im Nassen':'+1 schneller (trocken)')}
+  const pe=eMod({park:-1,flow:0,tech:0,tour:0});if(pe){dd+=pe;why.push(pe<0?'−1 langsamer für Sprünge':'+1 (weniger Sprünge)')}
+  if(isFinite(r))add('gabel','reb','Rebound','Klicks',1,clampN(r1(r+dd),0,30),why)}
+ const cl=[[eMod({park:-2,flow:-1,tech:1,tour:0}),'für '+EINS_CAT[o.ein]],[wC,'weicher im Nassen'],[cD>=2?1:cD<=-2?-1:0,'Kälte']];
+ clicks('gabel','lsc','Compression LS',cl);
+ clicks('gabel','hsc','Compression HS',[[eMod({park:-1,flow:0,tech:1,tour:0}),'für '+EINS_CAT[o.ein]]]);
+ // Dämpfer
+ const coil=val(base,'daempfer','druck')===''&&val(base,'daempfer','feder')!=='';
+ const dsag={park:27,flow:28,tech:30,tour:30}[o.ein];
+ if(!coil){let why=[],p=num(val(base,'daempfer','druck'));
+  if(isFinite(p)){why.push('aus deinem Setup');p=scaleKg(p,why)}else if(isFinite(kg)){p=kg*2.2046;why.push('RockShox-Regel: psi = Gewicht in lbs');}
+  const m=eMod({park:.05,flow:.03,tech:0,tour:0});if(isFinite(p)&&m){p*=1+m;why.push(`${m>0?'+':'−'}${Math.round(Math.abs(m)*100)} % für ${EINS_CAT[o.ein]}`)}
+  if(isFinite(p))add('daempfer','druck','Luftdruck','psi',5,Math.round(p/5)*5,why)}
+ else{let why=[],f=num(val(base,'daempfer','feder'));
+  if(isFinite(f)){why.push('aus deinem Setup');f=scaleKg(f,why)}else if(isFinite(kg)&&num(b.hub)>0&&num(b.fwh)>0){f=kg*2.2046*.7*(num(b.fwh)/num(b.hub))/((num(b.hub)/25.4)*dsag/100);why.push('Richtwert aus Hub & Federweg – Federrechner prüfen')}
+  if(isFinite(f))add('daempfer','feder','Feder','lbs',25,r25(f),why)}
+ {let r=num(val(base,'daempfer','reb')),why=['aus deinem Setup'],dd=0;
+  if(cD){dd+=Math.sign(cD)*Math.min(2,Math.abs(cD));why.push(cD>0?`+${Math.min(2,cD)} schneller wegen Kälte`:`−${Math.min(2,-cD)} langsamer (wärmer)`)}
+  if(wC){dd-=wC;why.push(wC>0?'−1 langsamer für Grip':'+1 schneller (trocken)')}
+  const pe=eMod({park:-1,flow:0,tech:0,tour:0});if(pe){dd+=pe;why.push(pe<0?'−1 für Sprünge':'+1')}
+  if(isFinite(r))add('daempfer','reb','Rebound','Klicks',1,clampN(r1(r+dd),0,30),why)}
+ clicks('daempfer','lsc','Compression LS',[[eMod({park:-2,flow:-1,tech:1,tour:0}),'für '+EINS_CAT[o.ein]],[wC,'weicher im Nassen']]);
+ clicks('daempfer','hsc','Compression HS',[[eMod({park:-1,flow:0,tech:1,tour:0}),'für '+EINS_CAT[o.ein]]]);
+ // Reifen
+ [['pv','Druck vorne','bv','kv',1],['ph','Druck hinten','bh','kh',0]].forEach(([k,label,wk,ck,front])=>{
+  let p=num(val(base,'reifen',k)),why=[];
+  if(isFinite(p)){why.push('aus deinem Setup');if(isFinite(kg)&&isFinite(bkg)&&kg!==bkg){p+=(kg-bkg)*.011;why.push(`an ${fnum(kg)} kg angepasst`)}}
+  else if(isFinite(kg)){p=1.4+(kg-75)*.011;const w=num(val(base,'reifen',wk));if(isFinite(w))p-=(w-2.4)*.5;if(val(base,'reifen','ins')==='Ja')p-=.1;if(front)p-=.15;if(ebike)p+=.1;why.push('Startwert nach Gewicht & Breite')}
+  const m=eMod({park:.1,flow:.05,tech:0,tour:0});if(m){p+=m;why.push(`${m>0?'+':'−'}${fnum(Math.abs(m))} bar für ${EINS_CAT[o.ein]}`)}
+  if(wD){p+=wD;why.push(`${wD<0?'−':'+'}${fnum(Math.abs(wD))} bar ${wD<0?'für Grip ('+o.wet+')':'(trockener)'}`)}
+  if(isFinite(p))add('reifen',k,label,'bar',.05,fnum(r05(clampN(p,val(base,'reifen','ins')==='Ja'?.9:1,3))),why)});
+ // Hinweise
+ notes.push(`Danach Sag prüfen: Gabel ${ff.dc?'20':fsag} % (Fox/RockShox: 15–20 %), Dämpfer ${dsag} % (Hersteller: 25–30 %).`);
+ if(ff.est&&!isFinite(num(val(base,'gabel','druck'))))notes.push('Der Gabeldruck ist ein Schätzwert. Massgebend ist die Tabelle hinten an der Gabel bzw. die RockShox-TrailHead-App.');
+ if(!isFinite(num(val(base,'gabel','lsc'))))notes.push('Druckstufe (LSC/HSC): Hersteller empfehlen, in der Mitte des Einstellbereichs zu starten.');
+ if(o.sea==='Winter'||o.sea==='Herbst')notes.push('Kälte: Luft verliert Druck. Pumpe und miss den Sag draussen, nicht in der warmen Garage (Fox gibt Drücke für 21–24 °C an).');
+ if(o.ein==='park')notes.push('Bikepark: Schlägt die Gabel trotzdem durch, hilft ein zusätzliches Volumen-Token mehr als viel mehr Druck.');
+ if(o.wet==='Matsch'||o.wet==='Schnee')notes.push('Bei Matsch/Schnee bringt ein Schlamm-Reifen (z. B. Wetscream, Shorty) mehr als weniger Druck.');
+ notes.push('Klicks werden ab ganz zu (Uhrzeigersinn) gezählt – so wie bei Fox und RockShox.');
+ return{rows,notes,fsag,dsag}}
+function bikeChooser(trail){
+ if(!S.bikes.length){toast('Leg zuerst ein Bike an');return}
+ openSheet(`<header><h2>Welches Bike?</h2><p>Für «${esc(trail)}». Dein aktuelles Setup wird übernommen.</p></header><div class="bkpick">${S.bikes.map(b=>{const c=currentOf(b);const k=c?[val(c,'gabel','druck')&&'Gabel '+val(c,'gabel','druck')+' psi',val(c,'daempfer','druck')?'Dämpfer '+val(c,'daempfer','druck')+' psi':val(c,'daempfer','feder')&&'Feder '+val(c,'daempfer','feder'),val(c,'reifen','pv')&&'Reifen '+val(c,'reifen','pv')+'/'+val(c,'reifen','ph')+' bar'].filter(Boolean).join(' · '):'';
+  return `<button data-act="tpick" data-b="${esc(b.id)}" data-n="${esc(trail)}"><b>${esc(bname(b))}</b><small>${c?esc((c.name||'Setup')+(k?' – '+k:'')):'Noch kein Setup – zuerst Teile erfassen'}</small></button>`}).join('')}</div>`)}
+let sugCtx=null;
+function pchips(g,list,cur){return `<div class="pg" role="group" data-pg="${g}">${list.map(([v,l])=>`<button type="button" class="chip" data-act="pchip" data-g="${g}" data-v="${esc(v)}" aria-pressed="${String(v)===String(cur)}">${esc(l)}</button>`).join('')}</div>`}
+function suggestForm(trail,ein,keep){
+ const withS=S.bikes.filter(b=>currentOf(b));
+ if(!withS.length){toast('Erfasse zuerst ein Setup mit deinen Teilen');return}
+ const c=keep||{bike:(S.sel!=='all'&&bikeOf(S.sel)&&currentOf(bikeOf(S.sel))?S.sel:withS[0].id),wet:'Trocken',sea:seasonOf(),ein:ein||'tech',kg:''};
+ if(!c.kg)c.kg=lastGew(bikeOf(c.bike));
+ sugCtx={trail,...c};
+ openSheet(`<header><h2>Setup vorschlagen</h2><p>Für «${esc(trail)}». Die Teile kommen aus dem aktuellen Setup des Bikes.</p></header><form class="body" id="pf" autocomplete="off">
+ <h3 class="rg">Bike</h3>${pchips('bike',withS.map(b=>[b.id,bname(b)]),c.bike)}
+ <h3 class="rg">Wetter / Boden</h3>${pchips('wet',CONDS.map(x=>[x,x]),c.wet)}
+ <h3 class="rg">Jahreszeit</h3>${pchips('sea',SEASONS.map(x=>[x,x]),c.sea)}
+ <h3 class="rg">Fahrstil auf diesem Trail</h3>${pchips('ein',EINS,c.ein)}
+ <h3 class="rg">Gewicht mit Ausrüstung</h3><div class="lab" style="max-width:240px">${stepper('kg',c.kg,1,'Gewicht in kg')}<span class="u">kg – mit Rucksack, Helm, Schuhen</span></div>
+ </form><footer><button class="btn" data-act="close">Abbrechen</button><button class="btn pri" data-act="pcalc">Berechnen</button></footer>`)}
+function showProposal(){
+ const f=$('pf');sugCtx.kg=f.elements.kg.value.trim();
+ const b=bikeOf(sugCtx.bike),base=currentOf(b);
+ if(!(num(sugCtx.kg)>0)&&!num(base.gew)){toast('Gib dein Gewicht ein');return}
+ const res=propose(b,base,sugCtx);sugCtx.res=res;
+ const grp={gabel:'Gabel',daempfer:'Dämpfer',reifen:'Reifen'};
+ let h=`<header><h2>Vorschlag: ${esc(sugCtx.trail)}</h2><p>${esc([bname(b),sugCtx.wet,sugCtx.sea,EINS_CAT[sugCtx.ein]].join(' · '))}. Orange = anders als jetzt.</p></header><form class="body sug" id="sgf" autocomplete="off">`;
+ Object.keys(grp).forEach(g=>{const rs=res.rows.filter(r=>r.g===g);if(!rs.length)return;
+  h+=`<h3>${grp[g]}</h3><div class="fg">`+rs.map(r=>`<div class="lab"><span>${esc(r.label)}${r.unit&&r.unit!=='Klicks'?` <span class="u">(${esc(r.unit)})</span>`:''}</span>${stepper(r.g+'.'+r.k,r.v,r.step,esc(grp[g]+' '+r.label),` data-orig="${esc(r.cur)}"`)}<span class="why">${r.cur!==''?'jetzt '+esc(r.cur)+' · ':''}${esc(r.why)}</span></div>`).join('')+`</div>`});
+ if(!res.rows.length)h+='<p class="mut">Für dieses Bike fehlen Werte. Trag im aktuellen Setup Teile und Drücke ein oder gib dein Gewicht an.</p>';
+ h+=`<ul class="notes">${res.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></form><footer><button class="btn" data-act="pback">Zurück</button><button class="btn pri" data-act="psave">Als neues Setup</button></footer>`;
+ openSheet(h);
+ document.querySelectorAll('#sgf .num input').forEach(i=>i.parentElement.classList.toggle('chg',i.value.trim()!==i.dataset.orig))}
+function saveProposal(){
+ const f=$('sgf'),b=bikeOf(sugCtx.bike),base=currentOf(b),s=clone(base);
+ f.querySelectorAll('.num input').forEach(i=>{const[g,k]=i.name.split('.');s[g]=s[g]||{};s[g][k]=i.value.trim()});
+ const cats=[EINS_CAT[sugCtx.ein]];if(['Nass','Matsch'].includes(sugCtx.wet))cats.push('Nass/Matsch');
+ const why=sugCtx.res.rows.filter(r=>r.why&&String(r.v)!==String(r.cur)).map(r=>`${r.label} (${r.g==='gabel'?'Gabel':r.g==='daempfer'?'Dämpfer':'Reifen'}): ${r.cur||'–'} → ${f.elements[r.g+'.'+r.k].value} – ${r.why}`);
+ Object.assign(s,{id:uid(),name:`${sugCtx.trail} · ${sugCtx.wet}, ${sugCtx.sea}`,datum:today(),aktuell:true,stars:0,ort:sugCtx.trail,bed:sugCtx.wet,gew:sugCtx.kg||base.gew||'',cats,
+  notiz:['Vorschlag (Herstellerangaben + Anpassungen). Sag-Ziel: Gabel '+sugCtx.res.fsag+' %, Dämpfer '+sugCtx.res.dsag+' %.',...why].join('\n')});
+ putSetup(b.id,s);S.sel=b.id;persistUI();closeSheet();render();toast('Setup gespeichert – unter «Setups»')}
 
 /* ---------- Formular-Bausteine ---------- */
 const opt=(v,cur,lab)=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(lab??v)}</option>`;
@@ -491,7 +734,7 @@ function setupForm(bid,sid,copy){
  if(!sid){s.datum=today();s.aktuell=true}
  if(copy){s.name='Kopie von '+(s.name||'Setup');s.datum=today();s.aktuell=false}
  const editing=sid&&!copy;
- const places=[...new Set(S.bikes.flatMap(x=>(x.setups||[]).map(y=>y.ort).filter(Boolean)))];
+ const places=[...new Set([...S.trails.map(t=>t.name),...S.bikes.flatMap(x=>(x.setups||[]).map(y=>y.ort).filter(Boolean)),...TDB.map(r=>r[0])].filter(Boolean))];
  let h=`<header><h2>${editing?'Setup bearbeiten':copy?'Setup kopieren':'Neues Setup'}</h2>${base?`<p>Vorausgefüllt mit «${esc(base.name)}» – ändere nur, was anders ist.</p>`:''}</header><form class="body" id="sf" data-b="${esc(bid)}" data-s="${editing?esc(sid):''}" autocomplete="off">
  <details class="acc" open><summary><b>Allgemein</b><span></span></summary><div class="in"><div class="fg">
   <label class="w">Name<input name="name" value="${esc(s.name)}" placeholder="z. B. Bikepark Lenzerheide"></label>
@@ -535,14 +778,14 @@ function putSetup(bid,s){const tb=clone(bikeOf(bid));tb.setups=tb.setups||[];if(
  const i=tb.setups.findIndex(x=>x.id===s.id);if(i<0)tb.setups.push(s);else tb.setups[i]=s;saveBike(tb)}
 
 /* ---------- Schnell-Anpassung ---------- */
-function qaForm(bid,sid){
+function qaForm(bid,sid,pre){pre=pre||{};
  const b=bikeOf(bid),base=(b.setups||[]).find(x=>x.id===sid);if(!base)return;
  const dk=val(base,'daempfer','druck')!==''||val(base,'daempfer','feder')===''?'druck':'feder';
  const lab={druck:'Luftdruck',reb:'Rebound',lsc:'Compression LS',hsc:'Compression HS',feder:'Feder',pv:'Druck vorne',ph:'Druck hinten'};
  const fd=(g,k)=>G.find(x=>x.k===g).f.find(x=>x.k===k);
  let h=`<header><h2>Werte anpassen</h2><p>Ausgehend von «${esc(base.name)}». Geänderte Werte werden orange.</p></header><form class="body qa" id="qf" data-b="${esc(bid)}" data-s="${esc(sid)}" autocomplete="off">`;
  QA.forEach(([t,fs])=>{h+=`<h3>${t}</h3><div class="fg">`+fs.map(([g,k])=>{if(k==='*')k=dk;const f=fd(g,k),v=val(base,g,k);return `<div class="lab"><span>${esc(lab[k])}${f.u&&f.u!=='Klicks'?` <span class="u">(${esc(f.u)})</span>`:''}</span>${stepper(g+'.'+k,v,f.s,esc(t+' '+lab[k]),` data-orig="${esc(v)}"`)}</div>`}).join('')+`</div>`});
- h+=`<h3>Neues Setup</h3><div class="fg"><label class="w">Name<input name="name" value="${esc('Anpassung '+fmtD(today()).slice(0,6))}"></label><label class="w">Ort / Trail<input name="ort" value="${esc(base.ort||'')}"></label><label>Bedingungen<select name="bed"><option value="">–</option>${CONDS.map(c=>opt(c,base.bed||'')).join('')}</select></label><label class="w">Notiz<textarea name="notiz" placeholder="Warum geändert? z. B. zu weich bei Drops"></textarea></label></div>
+ h+=`<h3>Neues Setup</h3><div class="fg"><label class="w">Name<input name="name" value="${esc(pre.name||('Anpassung '+fmtD(today()).slice(0,6)))}"></label><label class="w">Ort / Trail<input name="ort" value="${esc(pre.ort??base.ort??'')}"></label><label>Bedingungen<select name="bed"><option value="">–</option>${CONDS.map(c=>opt(c,base.bed||'')).join('')}</select></label><label class="w">Notiz<textarea name="notiz" placeholder="Warum geändert? z. B. zu weich bei Drops"></textarea></label></div>
  </form><footer><button class="btn" data-act="qaover">Überschreiben</button><button class="btn pri" data-act="qasave">Als neues Setup</button></footer>`;
  openSheet(h);
 }
@@ -610,7 +853,14 @@ function csv(){
  S.bikes.forEach(b=>ordered(b).forEach(s=>{const r=[bname(b),s.name,fmtD(s.datum),s.aktuell?'Ja':'',s.ort,s.bed,s.gew,(s.cats||[]).join(', '),s.stars||'',s.notiz];G.forEach(g=>g.f.forEach(({k})=>r.push(val(s,g.k,k))));rows.push(r.map(q).join(';'))}));
  return '﻿'+rows.join('\r\n');
 }
-function backup(){return JSON.stringify({app:'setup-buch',v:2,datum:today(),bikes:S.bikes,cats:S.cats},null,1)}
+function tcsv(){
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const head=['Name','Gemeinde/Ort','Kanton','Typ','Schwierigkeit','Länge (km)','Höhenmeter ab','Breitengrad','Längengrad','Genauigkeit (m)','Google Maps','Notiz','Erfasst'];
+ const rows=[head.map(q).join(';')];
+ [...S.trails].sort((a,b)=>a.name.localeCompare(b.name,'de')).forEach(t=>rows.push([t.name,t.ort,t.kanton,t.typ,t.schw,t.km,t.hm,t.lat,t.lon,t.acc,hasLoc(t)?mapsUrl(t):'',t.notiz,fmtD(t.datum)].map(q).join(';')));
+ return '﻿'+rows.join('\r\n');
+}
+function backup(){return JSON.stringify({app:'setup-buch',v:2,datum:today(),bikes:S.bikes,cats:S.cats,trails:S.trails},null,1)}
 async function give(name,data){
  const type=name.endsWith('.csv')?'text/csv':'application/json';
  const file=new File([data],name,{type});
@@ -630,7 +880,7 @@ document.addEventListener('click',async e=>{
  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,B=t.dataset.b,Sd=t.dataset.s;
  if(a==='view'){S.view=t.dataset.v;persistUI();render();window.scrollTo({top:0})}
  else if(a==='sel'){S.sel=t.dataset.id;S.filter='';persistUI();render();window.scrollTo({top:0})}
- else if(a==='fab'){if(S.view==='bikes')bikeForm(null);else setupForm(S.sel!=='all'?S.sel:(S.bikes[0]||{}).id,null,false)}
+ else if(a==='fab'){if(S.view==='trails')trailForm(null);else if(S.view==='bikes')bikeForm(null);else setupForm(S.sel!=='all'?S.sel:(S.bikes[0]||{}).id,null,false)}
  else if(a==='newbike')bikeForm(null);
  else if(a==='editbike')bikeForm(B);
  else if(a==='gobike'){S.sel=B;S.view='setups';persistUI();render();window.scrollTo({top:0})}
@@ -665,6 +915,24 @@ document.addEventListener('click',async e=>{
  else if(a==='svcdel'){const b=svcCollect();b.service=b.service.filter(y=>y.id!==t.dataset.id);saveBike(b);svcForm(b.id)}
  else if(a==='svcadd'){const n=$('nsvc').value.trim();if(!n)return;const b=svcCollect();b.service=b.service||[];b.service.push({id:uid(),name:n,last:'',mon:12});saveBike(b);svcForm(b.id)}
  else if(a==='svcsave'){saveBike(svcCollect());closeSheet()}
+ else if(a==='tm'){S.tm=t.dataset.v;persistUI();renderMain();window.scrollTo({top:0})}
+ else if(a==='tmine')trailSheet(S.trails.find(x=>x.id===t.dataset.id));
+ else if(a==='tdb')trailSheet(tdbObj(+t.dataset.id));
+ else if(a==='gps')gps();
+ else if(a==='locclr')setLoc('','','');
+ else if(a==='savetrail')saveTrail();
+ else if(a==='tedit')trailForm(t.dataset.id);
+ else if(a==='tadopt')trailForm(null,tdbObj(+t.dataset.id));
+ else if(a==='tdel'){const id=t.dataset.id;const old=S.trails.find(x=>x.id===id);confirmBox('Trail löschen?',`«${old.name}» wird aus deinen Trails gelöscht. Setups bleiben erhalten.`,'Löschen',()=>{S.trails=S.trails.filter(x=>x.id!==id);persist();render();toast('Trail gelöscht',()=>{S.trails.push(old);persist();render()})})}
+ else if(a==='tsetup'){const nm=t.dataset.n;const bid=S.sel!=='all'&&bikeOf(S.sel)?S.sel:(S.bikes[0]||{}).id;closeSheet();if(!bid){toast('Leg zuerst ein Bike an');return}setupForm(bid,null,false);const f=$('sf');if(f&&f.elements.ort)f.elements.ort.value=nm}
+ else if(a==='tbike')bikeChooser(t.dataset.n);
+ else if(a==='tpick'){const bb=bikeOf(B),c=currentOf(bb),nm=t.dataset.n;if(!c){closeSheet();setupForm(B,null,false);const f=$('sf');if(f&&f.elements.ort)f.elements.ort.value=nm;return}qaForm(B,c.id,{name:nm+' · '+fmtD(today()).slice(0,6),ort:nm})}
+ else if(a==='tsug')suggestForm(t.dataset.n,t.dataset.e);
+ else if(a==='pchip'){const g=t.dataset.g;t.parentElement.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===t));sugCtx[g]=t.dataset.v;if(g==='bike'){const k=$('pf').elements.kg;const lg=lastGew(bikeOf(t.dataset.v));if(lg&&!k.value)k.value=lg}}
+ else if(a==='pcalc')showProposal();
+ else if(a==='pback'){const{trail,ein,...c}=sugCtx;suggestForm(trail,ein,{...c,ein})}
+ else if(a==='psave')saveProposal();
+ else if(a==='tcsv')give('meine-trails-'+today()+'.csv',tcsv());
  else if(a==='csv')give('setup-buch-'+today()+'.csv',csv());
  else if(a==='json')give('setup-buch-backup-'+today()+'.json',backup());
  else if(a==='import')$('imp').click();
@@ -681,18 +949,21 @@ document.addEventListener('change',e=>{
  if(t.form&&t.form.id==='sf'&&t.name==='bike')updateHints();
 });
 document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='tq'){S.tq=t.value;$('tlist').innerHTML=trailList();return}
+ if(t.form&&t.form.id==='tf'&&t.name==='loc')locInput(t.value);
  if(t.dataset.calc)updateHints();
  if(t.dataset.orig!==undefined)t.parentElement.classList.toggle('chg',t.value.trim()!==t.dataset.orig);
  if(t.form&&t.form.id==='bf'&&t.name==='modell__o')$('bhint').textContent='';
 });
 $('tbtn').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').hidden=true;f&&f()});
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeSheet();if(e.key==='Enter'&&e.target.id==='ncat'){e.preventDefault();e.target.nextElementSibling.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeSheet();if(e.key==='Enter'&&e.target.id==='tq'){e.preventDefault();e.target.blur()}if(e.key==='Enter'&&e.target.id==='ncat'){e.preventDefault();e.target.nextElementSibling.click()}});
 document.addEventListener('submit',e=>e.preventDefault());
 $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const d=JSON.parse(await f.text());if(!Array.isArray(d.bikes))throw 0;
-  confirmBox('Backup einlesen?',`${d.bikes.length} Bikes aus dem Backup vom ${fmtD(d.datum)||'?'} werden übernommen. Bikes, die schon da sind, werden ersetzt.`,'Einlesen',()=>{
+  confirmBox('Backup einlesen?',`${d.bikes.length} Bikes${Array.isArray(d.trails)&&d.trails.length?' und '+d.trails.length+' Trails':''} aus dem Backup vom ${fmtD(d.datum)||'?'} werden übernommen. Bikes, die schon da sind, werden ersetzt.`,'Einlesen',()=>{
    d.bikes.forEach(b=>{if(!b||typeof b.id!=='string')return;const nb={...b,setups:Array.isArray(b.setups)?b.setups:[],service:Array.isArray(b.service)?b.service:DEF_SVC.map(([n,m])=>({id:uid(),name:n,last:'',mon:m}))};const i=S.bikes.findIndex(x=>x.id===nb.id);if(i<0)S.bikes.push(nb);else S.bikes[i]=nb});
+   if(Array.isArray(d.trails))d.trails.forEach(t=>{if(!t||typeof t.id!=='string'||!t.name)return;const i=S.trails.findIndex(x=>x.id===t.id);if(i<0)S.trails.push(t);else S.trails[i]=t});
    if(Array.isArray(d.cats))d.cats.forEach(c=>{if(typeof c==='string'&&!allCats().includes(c))S.cats.push(c)});
    persist();if(S.sel==='all'&&S.bikes[0])S.sel=S.bikes[0].id;persistUI();render();toast('Backup eingelesen')})}
  catch{toast('Das ist keine gültige Backup-Datei')}});
@@ -700,7 +971,9 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
 /* ---------- Start ---------- */
 load();render();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done&&$('ov').hidden){done=true;location.reload()}});
+ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}
 }
 </script>
 </body>
