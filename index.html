@@ -110,6 +110,15 @@ main{max-width:720px;margin:0 auto;padding:14px 14px 24px}
 .bk .spec{font-size:14px;color:var(--mut);margin:2px 0 6px}
 .bk .acts{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
 .svc{font-size:14px}
+.sl{display:flex;flex-direction:column;gap:8px;grid-column:1/-1;padding:10px 0 2px;border-top:1px solid var(--line)}
+.sl h4{margin:4px 0 0;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.si{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font-size:14px}
+.si .r{font-weight:600;white-space:nowrap}.si.soon .r,.si.over .r{color:var(--warn)}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:3px}.soon .bar i,.over .bar i{background:var(--warn)}
+.srow .bar{margin-top:6px}
+.sg{margin:18px 0 0;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.sadd{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}.sadd input{grid-column:1/-1}
 .svc b{color:var(--warn)}
 .svc .ok{color:var(--ok)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
@@ -129,8 +138,8 @@ tr.dr td:not(:first-child){background:var(--acc2);font-weight:600}
 
 <style>
 .fab{position:fixed;right:16px;bottom:calc(80px + var(--sb));z-index:6;width:60px;height:60px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:34px;line-height:1;box-shadow:0 6px 18px rgb(0 0 0/.28)}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sb)}
-.nav button{border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+.nav button{border:0;background:none;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;padding:0 2px;font-weight:600;color:var(--mut)}
 .nav button svg{width:24px;height:24px}
 .nav button[aria-current=page]{color:var(--acc)}
 </style>
@@ -183,13 +192,24 @@ button.link{border:0;background:none;color:var(--acc);font-weight:600;padding:0 
 .starin button.on{color:var(--acc)}
 .addcat{display:flex;gap:8px;margin-top:8px}
 .addcat input{flex:1}.addcat .btn{flex:none}
+.cw{display:inline-flex;align-items:center;gap:2px}.cw .cx{min-height:38px;width:34px;padding:0;color:var(--mut);font-size:14px}
+.fbox{display:flex;gap:12px;align-items:center}.fbox .ph{flex:none}.fbox .fbtn{display:flex;flex-direction:column;gap:8px;flex:1}.fbox .fbtn .btn{text-align:center;cursor:pointer;justify-content:center;align-items:center}
 .qa h3{font:700 18px "Barlow Condensed",sans-serif;margin:12px 0 6px}
 .toast{position:fixed;left:50%;bottom:calc(150px + var(--sb));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:20;width:max-content;max-width:calc(100% - 24px)}
 .toast button{background:none;border:0;color:var(--acc);font-weight:700;min-height:36px}
 .srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .srow .n{font-weight:600}
 .srow .d{font-size:13px;color:var(--mut)}
-.srow .f{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.srow .f{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:8px;align-items:end}
+.rsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:6px}
+.rsum>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.rsum b{display:block;font:700 24px "Barlow Condensed",sans-serif;color:var(--ink)}.rsum .n{font-weight:600;color:var(--ink);font-size:14px}
+.rm{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:18px 2px 8px}
+.ri{display:flex;width:100%;text-align:left;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px;font-size:15px}
+.ri .dt{flex:none;width:44px;text-align:center;font:700 20px/1 "Barlow Condensed",sans-serif}.ri .dt small{display:block;font:500 11px system-ui,sans-serif;color:var(--mut);margin-top:2px}
+.ri .tx{min-width:0;flex:1}.ri .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ri .tx small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri .du{flex:none;font-weight:700;color:var(--acc)}
+.durq{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:inherit}
 .srch{display:block;margin-bottom:10px}
@@ -240,11 +260,17 @@ details.fed{background:var(--card);border:1px solid var(--line);border-radius:12
 
 <script>
 {
-const VERSION='2.7';
+const VERSION='3.0';
 const DEF_CATS=['Flowtrail','Bikepark','Technisch/steil','Tour','Enduro-Rennen','Nass/Matsch'];
 const CONDS=['Trocken','Staubig','Feucht','Nass','Matsch','Schnee'];
 const TYPES=['Trail','Enduro','Freeride','Downhill','XC','Hardtail','E-Bike','E-Enduro','Dirt/Slope'];
 const RAD=['29','27.5','Mullet (29/27.5)','26'];
+const SVC_DEF=[['Federung',['Gabel kleiner Service','Gabel grosser Service','Dämpfer kleiner Service','Dämpfer grosser Service']],['Antrieb',['Kette','Kassette','Kettenblatt','Schaltzug']],['Lager',['Hinterbaulager','Steuersatz','Tretlager','Naben']]];
+const SVC_GRPS=['Federung','Antrieb','Lager','Weitere'];
+function defSvc(){return SVC_DEF.flatMap(([g,ns])=>ns.map(n=>({id:uid(),name:n,last:'',mon:'',std:'',grp:g})))}
+function svcGrp(it){if(SVC_GRPS.includes(it.grp))return it.grp;const n=String(it.name||'').toLowerCase();return /gabel|dämpfer|daempfer|federung|fahrwerk/.test(n)?'Federung':/kette|kassette|ritzel|schalt|antrieb|kurbel/.test(n)?'Antrieb':/lager|steuersatz|nabe/.test(n)?'Lager':'Weitere'}
+/* ergänzt fehlende Standard-Teile einmal pro Bike; gelöschte kommen nicht zurück */
+function extSvc(b){if(!b||b.svcExt)return false;b.service=Array.isArray(b.service)?b.service:[];const has=n=>b.service.some(x=>String(x.name).toLowerCase()===n.toLowerCase()||(n==='Kette'&&/^kette(\s|$|-|\/)/i.test(x.name)));defSvc().forEach(x=>{if(!has(x.name))b.service.push(x)});b.svcExt=1;return true}
 const DEF_SVC=[['Gabel-Service',12],['Dämpfer-Service',12],['Kette prüfen/wechseln',6],['Bremsbeläge prüfen',6]];
 const STARTER=[['Commencal','FRS'],['Polygon','Collosus N'],['Specialized','Status 160'],['Flyer','']];
 const CAT={
@@ -607,7 +633,7 @@ const G=[
 const DF=[['gabel','druck','Gabel','psi'],['gabel','sag','Gabel Sag','%'],['gabel','reb','Gabel Reb',''],['gabel','lsc','Gabel LSC',''],['gabel','hsc','Gabel HSC',''],['gabel','tokens','Gabel Tokens',''],['daempfer','druck','Dämpfer','psi'],['daempfer','feder','Feder','lbs'],['daempfer','sag','Dämpfer Sag','%'],['daempfer','reb','Dämpfer Reb',''],['daempfer','lsc','Dämpfer LSC',''],['daempfer','hsc','Dämpfer HSC',''],['daempfer','tokens','Dämpfer Tokens',''],['reifen','pv','Reifen v','bar'],['reifen','ph','Reifen h','bar']];
 const QA=[['Gabel',[['gabel','druck'],['gabel','reb'],['gabel','lsc'],['gabel','hsc']]],['Dämpfer',[['daempfer','*'],['daempfer','reb'],['daempfer','lsc'],['daempfer','hsc']]],['Reifen',[['reifen','pv'],['reifen','ph']]]];
 const KEY='setupbuch-v1';
-const S={bikes:[],cats:[],trails:[],tq:'',tm:'mine',view:'setups',sel:'all',filter:'',open:{},cmpA:'',cmpB:''};
+const S={bikes:[],cats:[],trails:[],rides:[],rsel:'all',tq:'',tm:'mine',view:'setups',sel:'all',filter:'',open:{},cmpA:'',cmpB:''};
 let undoFn=null,tT=0,yesFn=null,menuCtx=null;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -618,6 +644,7 @@ const fmtD=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'.'+m+'.'+y};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const num=x=>parseFloat(String(x??'').replace(',','.'));
 const fnum=x=>String(+(+x).toFixed(2));
+function catChip(c,on){const b=`<button type="button" class="chip" data-act="tcat" data-c="${esc(c)}" aria-pressed="${!!on}">${esc(c)}</button>`;return DEF_CATS.includes(c)?b:`<span class="cw" data-cw="${esc(c)}">${b}<button type="button" class="chip cx" data-act="rmcat" data-c="${esc(c)}" aria-label="${esc(c)} löschen">✕</button></span>`}
 const allCats=()=>[...DEF_CATS,...S.cats.filter(c=>!DEF_CATS.includes(c))];
 const bikeOf=id=>S.bikes.find(b=>b.id===id);
 const bname=b=>b?(b.name||[b.marke,b.modell].filter(Boolean).join(' ')||'Bike'):'';
@@ -626,11 +653,12 @@ function status(t){const s=$('status');if(s){s.textContent=t;s.hidden=!t}}
 function toast(msg,undo){$('tmsg').textContent=msg;undoFn=undo||null;$('tbtn').hidden=!undo;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},5000)}
 
 /* ---------- Speicher (auf dem Gerät) ---------- */
-function persist(){try{localStorage.setItem(KEY,JSON.stringify({bikes:S.bikes,cats:S.cats,trails:S.trails}))}catch(e){toast('Speichern fehlgeschlagen – Speicher voll? Mach ein Backup.')}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({bikes:S.bikes,cats:S.cats,trails:S.trails,rides:S.rides}))}catch(e){toast('Speichern fehlgeschlagen – Speicher voll? Mach ein Backup.')}}
 function persistUI(){try{localStorage.setItem(KEY+'-ui',JSON.stringify({sel:S.sel,view:S.view,tm:S.tm}))}catch{}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S.bikes=Array.isArray(d.bikes)?d.bikes:[];S.cats=Array.isArray(d.cats)?d.cats:[];S.trails=Array.isArray(d.trails)?d.trails:[]}
- const u=JSON.parse(localStorage.getItem(KEY+'-ui')||'null');if(u){S.sel=u.sel||'all';S.view=u.view||'setups';S.tm=u.tm==='all'?'all':'mine'}}catch(e){}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){S.bikes=Array.isArray(d.bikes)?d.bikes:[];S.cats=Array.isArray(d.cats)?d.cats:[];S.trails=Array.isArray(d.trails)?d.trails:[];S.rides=Array.isArray(d.rides)?d.rides:[]}
+ const u=JSON.parse(localStorage.getItem(KEY+'-ui')||'null');if(u){S.sel=u.sel||'all';S.view=['setups','bikes','rides','trails','cmp','more'].includes(u.view)?u.view:'setups';S.tm=u.tm==='all'?'all':'mine'}}catch(e){}
  S.bikes.forEach(b=>{if(!b.teile){const c=currentOf(b);b.teile=c?partsOf(c):{}}});
+ if(S.bikes.map(extSvc).some(Boolean))persist();
  if(S.sel!=='all'&&!bikeOf(S.sel))S.sel=S.bikes[0]?S.bikes[0].id:'all'}
 function saveBike(b){const i=S.bikes.findIndex(x=>x.id===b.id);if(i<0)S.bikes.push(b);else S.bikes[i]=b;persist();render()}
 function delBike(id){S.bikes=S.bikes.filter(b=>b.id!==id);if(S.sel===id)S.sel=S.bikes[0]?S.bikes[0].id:'all';persist();render()}
@@ -647,9 +675,27 @@ function diffs(p,s){
  return out;
 }
 function addMonths(d,m){const x=new Date(d+'T12:00:00');x.setMonth(x.getMonth()+(+m||0));return ymd(x)}
-function svcState(it){if(!it.last)return{c:'none',t:'noch nie eingetragen'};const due=addMonths(it.last,it.mon);const t=today();
- if(due<=t)return{c:'over',t:'fällig seit '+fmtD(due),due};const soon=addMonths(t,1);return due<=soon?{c:'soon',t:'fällig am '+fmtD(due),due}:{c:'ok',t:'nächster '+fmtD(due),due}}
-function dueList(bikes){const r=[];bikes.forEach(b=>(b.service||[]).forEach(it=>{const st=svcState(it);if(st.c==='over'||st.c==='soon')r.push([b,it,st])}));return r}
+/* Fahrstunden seit dem letzten Service (aus dem Tab Fahrten) */
+function rideMinSince(bid,last,lastTs){return S.rides.reduce((a,r)=>r.bike===bid&&(!last||r.datum>last||(r.datum===last&&lastTs&&(r.ts||0)>lastTs))?a+(+r.min||0):a,0)}
+const fmtH=h=>String(+Math.max(0,h).toFixed(1));
+const fmtDur=m=>{m=Math.round(+m||0);const h=Math.floor(m/60),r=m%60;return h&&r?`${h} h ${r} min`:h?`${h} h`:`${r} min`};
+function svcState(it,b){
+ const R={none:0,ok:1,soon:2,over:3};let c='none';const t=[];const up=x=>{if(R[x]>R[c])c=x};let pct=null,short='';const pk=(q,sh)=>{if(pct===null||q>pct){pct=q;short=sh}};
+ const mon=+it.mon>0?+it.mon:0,std=+it.std>0?+it.std:0;
+ if(mon&&it.last){const due=addMonths(it.last,mon),td=today();
+  {const a=new Date(it.last+'T12:00:00'),z=new Date(due+'T12:00:00');pk((Date.now()-a)/Math.max(1,z-a),due<=td?'fällig':'bis '+fmtD(due))}
+  if(due<=td){up('over');t.push('fällig seit '+fmtD(due))}else if(due<=addMonths(td,1)){up('soon');t.push('fällig am '+fmtD(due))}else{up('ok');t.push('nächster '+fmtD(due))}}
+ if(std&&b){const used=rideMinSince(b.id,it.last,it.lastTs)/60,rem=std-used;pk(used/std,rem>0?`noch ${fmtH(rem)} h`:`${fmtH(-rem)} h drüber`);
+  if(rem<=0){up('over');t.push(`Stunden fällig (${fmtH(used)} von ${fmtH(std)} h)`)}
+  else{up(rem<=Math.max(2,std*.1)?'soon':'ok');t.push(`noch ${fmtH(rem)} h (${fmtH(used)} von ${fmtH(std)} h gefahren)`)}}
+pct=pct===null?null:Math.max(0,Math.min(1,pct));
+ if(!t.length)return{c:'none',pct,short,t:it.last?'zuletzt '+fmtD(it.last)+' · kein Intervall':'noch nie eingetragen'};
+ if(!it.last)t.push('noch nie eingetragen');
+ return{c,pct,short,t:t.join(' · ')}}
+const svcBar=st=>st.pct===null?'':`<div class="bar"><i style="width:${Math.round(Math.max(st.pct,.02)*100)}%"></i></div>`;
+function svcOverview(b){const its=(b.service||[]).map(it=>[it,svcState(it,b)]).filter(([,st])=>st.pct!==null);if(!its.length)return'';
+ return `<div class="sl">${SVC_GRPS.map(g=>{const gi=its.filter(([it])=>svcGrp(it)===g);return gi.length?`<h4>${g}</h4>`+gi.map(([it,st])=>`<div class="si ${st.c}"><span>${esc(it.name)}</span><span class="r">${esc(st.short)}</span>${svcBar(st)}</div>`).join(''):''}).join('')}</div>`}
+function dueList(bikes){const r=[];bikes.forEach(b=>(b.service||[]).forEach(it=>{const st=svcState(it,b);if(st.c==='over'||st.c==='soon')r.push([b,it,st])}));return r}
 /* Teile (Gabel, Dämpfer, Reifen) gehören zur Bike-Konfiguration; das aktuelle Setup zeigt immer dieselben Teile. */
 const PARTS={gabel:['hersteller','modell','version','fe'],daempfer:['hersteller','modell','version','fe'],reifen:['hv','mv','kv','bv','hh','mh','kh','bh','tl','ins']};
 function partsOf(s){const t={};for(const g in PARTS){t[g]={};PARTS[g].forEach(k=>{const v=val(s,g,k);if(v!=='')t[g][k]=v})}return t}
@@ -672,18 +718,19 @@ const ICON={
  bikes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 9h7l2.5 7.5M9 9l3 7.5h-6.5M15 6h2.5"/></svg>',
  cmp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4v16M16 4v16M3 9h5M16 15h5M3 15h5M16 9h5"/></svg>',
  trails:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ rides:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>',
  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'
 };
 
 /* ---------- Anzeige ---------- */
 function render(){renderTop();renderMain();renderNav()}
 function renderNav(){
- $('nav').innerHTML=[['setups','Setups'],['bikes','Bikes'],['trails','Trails'],['cmp','Vergleich'],['more','Mehr']].map(([k,l])=>`<button data-act="view" data-v="${k}"${S.view===k?' aria-current="page"':''}>${ICON[k]}${l}</button>`).join('');
- $('fab').hidden=!(S.view==='setups'||S.view==='bikes'||S.view==='trails');
- $('fab').setAttribute('aria-label',S.view==='bikes'?'Neues Bike':S.view==='trails'?'Neuer Trail':'Neues Setup');
+ $('nav').innerHTML=[['setups','Setups'],['bikes','Bikes'],['rides','Fahrten'],['trails','Trails'],['cmp','Vergleich'],['more','Mehr']].map(([k,l])=>`<button data-act="view" data-v="${k}"${S.view===k?' aria-current="page"':''}>${ICON[k]}${l}</button>`).join('');
+ $('fab').hidden=!(S.view==='setups'||S.view==='bikes'||S.view==='trails'||S.view==='rides');
+ $('fab').setAttribute('aria-label',S.view==='bikes'?'Neues Bike':S.view==='trails'?'Neuer Trail':S.view==='rides'?'Fahrt eintragen':'Neues Setup');
 }
 function renderTop(){
- const titles={setups:'Setups',bikes:'Meine Bikes',trails:'Trails',cmp:'Vergleich',more:'Mehr'};
+ const titles={setups:'Setups',bikes:'Meine Bikes',rides:'Fahrten',trails:'Trails',cmp:'Vergleich',more:'Mehr'};
  let h=`<div class="row"><div><h1>Setup<b>-</b>Buch</h1></div><span class="sub">${esc(titles[S.view])}</span></div>`;
  if(S.view==='setups'&&S.bikes.length)h+=`<div class="chips" role="group" aria-label="Bike wählen">${S.bikes.map(b=>`<button class="bchip" data-act="sel" data-id="${esc(b.id)}" aria-pressed="${S.sel===b.id}">${esc(bname(b))}</button>`).join('')}<button class="bchip" data-act="sel" data-id="all" aria-pressed="${S.sel==='all'}">Alle</button></div>`;
  else h+='<div style="height:12px"></div>';
@@ -696,6 +743,7 @@ function renderMain(){
  else if(S.view==='bikes')h+=viewBikes();
  else if(S.view==='cmp')h+=viewCmp();
  else if(S.view==='trails')h+=viewTrails();
+ else if(S.view==='rides')h+=viewRides();
  else h+=viewMore();
  m.innerHTML=h;
  if(S.view==='setups')backupHint();
@@ -710,7 +758,7 @@ function viewSetups(){
  dueList(bike?[bike]:S.bikes).slice(0,3).forEach(([b,it,st])=>{h+=`<div class="due"><span><b>${esc(it.name)}</b> ${esc(bike?'':'· '+bname(b))}<br><span class="mut">${esc(st.t)}</span></span><button class="btn sm" data-act="svc" data-b="${esc(b.id)}">Ansehen</button></div>`});
  if(bike){
   const cur=currentOf(bike);
-  if(cur){h+=`<section class="hero"><div class="lbl">AKTUELLES SETUP</div><h2>${esc(cur.name||'Setup')}</h2><div class="meta">${esc([fmtD(cur.datum),cur.ort,cur.bed].filter(Boolean).join(' · '))}</div>${keyGrid(cur)}<div class="acts"><button class="btn pri" data-act="qa" data-b="${esc(bike.id)}" data-s="${esc(cur.id)}">Werte anpassen</button><button class="btn" data-act="edit" data-b="${esc(bike.id)}" data-s="${esc(cur.id)}">Details</button><button class="btn" data-act="sym" data-b="${esc(bike.id)}">Problem?</button></div></section>`}
+  if(cur){h+=`<section class="hero"><div class="lbl">AKTUELLES SETUP</div><h2>${esc(cur.name||'Setup')}</h2><div class="meta">${esc([cur.saison,cur.ort,cur.bed].filter(Boolean).join(' · ')||fmtD(cur.datum))}</div>${keyGrid(cur)}<div class="acts"><button class="btn pri" data-act="qa" data-b="${esc(bike.id)}" data-s="${esc(cur.id)}">Werte anpassen</button><button class="btn" data-act="edit" data-b="${esc(bike.id)}" data-s="${esc(cur.id)}">Details</button><button class="btn" data-act="sym" data-b="${esc(bike.id)}">Problem?</button></div></section>`}
  }
  h+=`<div class="filters" role="group" aria-label="Einsatzbereich filtern"><button class="chip" data-act="filter" data-c="" aria-pressed="${!S.filter}">Alle Bereiche</button>${allCats().map(c=>`<button class="chip" data-act="filter" data-c="${esc(c)}" aria-pressed="${S.filter===c}">${esc(c)}</button>`).join('')}</div>`;
  const list=[];(bike?[bike]:S.bikes).forEach(b=>ordered(b).forEach(s=>{if(!S.filter||(s.cats||[]).includes(S.filter))list.push([b,s])}));
@@ -723,7 +771,7 @@ function viewSetups(){
 function card(b,s,showBike){
  const parts=partsLine(s),df=diffs(prevOf(b,s),s),open=S.open[s.id];
  const tags=[...(s.cats||[]).map(c=>`<span>${esc(c)}</span>`),...[s.bed,s.ort].filter(Boolean).map(x=>`<span class="c">${esc(x)}</span>`)];
- let h=`<article class="su${s.aktuell?' cur':''}"><div class="hd"><div><h3>${esc(s.name||'Setup')}${s.aktuell?'<span class="badge">AKTUELL</span>':''}</h3><div class="meta">${esc(fmtD(s.datum))}${showBike?' · '+esc(bname(b)):''}</div></div><button class="dots" data-act="menu" data-b="${esc(b.id)}" data-s="${esc(s.id)}" aria-label="Aktionen">⋯</button></div>
+ let h=`<article class="su${s.aktuell?' cur':''}"><div class="hd"><div><h3>${esc(s.name||'Setup')}${s.aktuell?'<span class="badge">AKTUELL</span>':''}</h3><div class="meta">${esc([s.saison,fmtD(s.datum)].filter(Boolean).join(' · '))}${showBike?' · '+esc(bname(b)):''}</div></div><button class="dots" data-act="menu" data-b="${esc(b.id)}" data-s="${esc(s.id)}" aria-label="Aktionen">⋯</button></div>
  ${parts.length?`<p class="parts">${parts.map(esc).join(' · ')}</p>`:''}
  ${tags.length?`<div class="tags">${tags.join('')}</div>`:''}
  ${keyGrid(s)}
@@ -739,8 +787,8 @@ function viewBikes(){
   const spec=[b.typ,b.jahr,(b.fwv||b.fwh)?`${b.fwv||'–'}/${b.fwh||'–'} mm`:'',b.rad?b.rad+(/^\d/.test(b.rad)&&!b.rad.includes('/')?'"':''):''].filter(Boolean).join(' · ');
   const due=dueList([b]);const n=(b.setups||[]).length;
   const foto=b.foto&&/^data:image\//.test(b.foto)?`style="background-image:url('${b.foto.replace(/'/g,'')}')"`:'';
-  return `<article class="bk"><div class="ph" ${foto}>${foto?'':esc((bname(b)[0]||'?').toUpperCase())}</div><div><h3>${esc(bname(b))}</h3><div class="spec">${esc(spec||'Noch keine Grunddaten')}</div>${(k=>k&&!k.ht?`<div class="kinl">${esc(kinLine(k))}${k.sicher==='Schätzung'&&!k.own?' · geschätzt':''}</div>`:'')(kinOf(b))}${(p=>p.length?`<div class="kinl"><b>${esc(p.join(' · '))}</b></div>`:'')(partsLine(withParts(b,{})))}<div class="svc">${n} ${n===1?'Setup':'Setups'} · ${due.length?`<b>${due.length} Service ${due.some(d=>d[2].c==='over')?'fällig':'bald fällig'}</b>`:(b.service||[]).some(x=>x.last)?`<span class="ok">Service ok</span>`:'Service noch nicht eingetragen'}</div></div>
-  <div class="acts"><button class="btn sm" data-act="gobike" data-b="${esc(b.id)}">Setups</button><button class="btn sm" data-act="svc" data-b="${esc(b.id)}">Service</button><button class="btn sm" data-act="editbike" data-b="${esc(b.id)}">Bearbeiten</button></div></article>`}).join('');
+  return `<article class="bk"><div class="ph" ${foto}>${foto?'':esc((bname(b)[0]||'?').toUpperCase())}</div><div><h3>${esc(bname(b))}</h3><div class="spec">${esc(spec||'Noch keine Grunddaten')}</div>${(k=>k&&!k.ht?`<div class="kinl">${esc(kinLine(k))}${k.sicher==='Schätzung'&&!k.own?' · geschätzt':''}</div>`:'')(kinOf(b))}${(p=>p.length?`<div class="kinl"><b>${esc(p.join(' · '))}</b></div>`:'')(partsLine(withParts(b,{})))}<div class="svc">${n} ${n===1?'Setup':'Setups'} · ${(h=>h?fmtH(h)+' h gefahren · ':'')(rideMinSince(b.id)/60)}${due.length?`<b>${due.length} Service ${due.some(d=>d[2].c==='over')?'fällig':'bald fällig'}</b>`:(b.service||[]).some(x=>x.last)?`<span class="ok">Service ok</span>`:'Service noch nicht eingetragen'}</div></div>
+  ${svcOverview(b)}<div class="acts"><button class="btn sm" data-act="gobike" data-b="${esc(b.id)}">Setups</button><button class="btn sm" data-act="svc" data-b="${esc(b.id)}">Service</button><button class="btn sm" data-act="editbike" data-b="${esc(b.id)}">Bearbeiten</button></div></article>`}).join('');
 }
 function optSetups(cur){return S.bikes.map(b=>`<optgroup label="${esc(bname(b))}">${ordered(b).reverse().map(s=>`<option value="${esc(s.id)}"${s.id===cur?' selected':''}>${esc((s.name||'Setup')+' · '+fmtD(s.datum))}</option>`).join('')}</optgroup>`).join('')}
 function findS(id){for(const b of S.bikes)for(const s of b.setups||[])if(s.id===id)return[b,s];return null}
@@ -750,7 +798,7 @@ function viewCmp(){
  if(!findS(S.cmpA)||!findS(S.cmpB)){const b=S.sel!=='all'&&bikeOf(S.sel);const o=b&&ordered(b).length>=2?ordered(b):all;S.cmpA=o[o.length-2].id;S.cmpB=o[o.length-1].id}
  const[A,B]=[findS(S.cmpA),findS(S.cmpB)];
  const row=(l,a,b)=>(a===''&&b==='')?'':`<tr class="${String(a)!==String(b)?'dr':''}"><td>${esc(l)}</td><td>${esc(a===''?'–':a)}</td><td>${esc(b===''?'–':b)}</td></tr>`;
- let r=row('Bike',bname(A[0]),bname(B[0]))+row('Datum',fmtD(A[1].datum),fmtD(B[1].datum))+row('Ort',A[1].ort||'',B[1].ort||'')+row('Bedingungen',A[1].bed||'',B[1].bed||'')+row('Gewicht',A[1].gew?A[1].gew+' kg':'',B[1].gew?B[1].gew+' kg':'')+row('Einsatz',(A[1].cats||[]).join(', '),(B[1].cats||[]).join(', '))+row('Bewertung',A[1].stars?A[1].stars+' / 5':'',B[1].stars?B[1].stars+' / 5':'');
+ let r=row('Bike',bname(A[0]),bname(B[0]))+row('Datum',fmtD(A[1].datum),fmtD(B[1].datum))+row('Jahreszeit',A[1].saison||'',B[1].saison||'')+row('Ort',A[1].ort||'',B[1].ort||'')+row('Bedingungen',A[1].bed||'',B[1].bed||'')+row('Gewicht',A[1].gew?A[1].gew+' kg':'',B[1].gew?B[1].gew+' kg':'')+row('Einsatz',(A[1].cats||[]).join(', '),(B[1].cats||[]).join(', '))+row('Bewertung',A[1].stars?A[1].stars+' / 5':'',B[1].stars?B[1].stars+' / 5':'');
  G.forEach(g=>{let gr='';g.f.forEach(({k,l,t,u})=>{const f=s=>{const x=val(s,g.k,k);return x===''?'':x+(t==='w'?'"':u?' '+u:'')};gr+=row(l,f(A[1]),f(B[1]))});if(gr)r+=`<tr class="grp"><td colspan="3">${esc(g.t)}</td></tr>`+gr});
  r+=row('Notiz',A[1].notiz||'',B[1].notiz||'');
  return `<div class="panel"><div class="fg"><label>Setup A<select data-cmp="A">${optSetups(S.cmpA)}</select></label><label>Setup B<select data-cmp="B">${optSetups(S.cmpB)}</select></label></div></div>
@@ -759,8 +807,8 @@ function viewCmp(){
 function viewMore(){
  let lb='';try{lb=localStorage.getItem(KEY+'-lastbackup')||''}catch{}
  const own=S.cats.filter(c=>!DEF_CATS.includes(c));
- return `<div class="panel"><h2>Backup</h2><p>Bikes, Setups und deine Trails liegen nur auf diesem Handy. Letztes Backup: <b>${lb?esc(fmtD(lb)):'noch keins'}</b></p><div class="col"><button class="btn pri" data-act="json">Backup herunterladen</button><button class="btn" data-act="import">Backup einlesen</button></div></div>
- <div class="panel"><h2>Excel-Export</h2><p>Alle Setups als Tabelle (eine Zeile pro Setup), öffnet sich in Excel.</p><div class="col"><button class="btn wide" data-act="csv">Setups als CSV</button><button class="btn wide" data-act="tcsv">Meine Trails als CSV</button></div></div>
+ return `<div class="panel"><h2>Backup</h2><p>Bikes, Setups, Fahrten und deine Trails liegen nur auf diesem Handy. Letztes Backup: <b>${lb?esc(fmtD(lb)):'noch keins'}</b></p><div class="col"><button class="btn pri" data-act="json">Backup herunterladen</button><button class="btn" data-act="import">Backup einlesen</button></div></div>
+ <div class="panel"><h2>Excel-Export</h2><p>Alle Setups als Tabelle (eine Zeile pro Setup), öffnet sich in Excel.</p><div class="col"><button class="btn wide" data-act="csv">Setups als CSV</button><button class="btn wide" data-act="tcsv">Meine Trails als CSV</button><button class="btn wide" data-act="rcsv">Fahrten als CSV</button></div></div>
  <div class="panel"><h2>Eigene Einsatzbereiche</h2>${own.length?`<div class="tags" style="gap:8px">${own.map(c=>`<button class="chip" data-act="delcat" data-c="${esc(c)}">${esc(c)} ✕</button>`).join('')}</div><p class="mut" style="font-size:13px">Tippen zum Entfernen. Bestehende Setups behalten den Eintrag.</p>`:'<p class="mut">Noch keine. Du kannst sie beim Erfassen eines Setups hinzufügen.</p>'}</div>
  <div class="panel"><h2>Abstimmung</h2><p>Herstellerdaten für ${FE.produkte.filter(p=>p.typ==='gabel').length} Gabeln und ${FE.produkte.filter(p=>p.typ==='daempfer').length} Dämpfer (Stand ${esc(FE.stand||'')}). Grundsätze:</p>${((FE.abstimmung||{}).grundsaetze||[]).map(g=>`<details class="acc"><summary><b style="font-size:17px">${esc(g.thema)}</b><span></span></summary><div class="in"><p style="font-size:14px;margin:0 0 6px">${esc(g.regel)}</p><p style="font-size:12.5px;margin:0">${(g.quellen||[]).map(u=>linkify(u)).join(' · ')}</p></div></details>`).join('')}</div>
  <div class="panel"><h2>Über</h2><p class="mut">Setup-Buch MTB · Version ${VERSION} · läuft offline. Werte aus den Hersteller-Listen (Federweg, Kinematik usw.) sind Vorschläge – bitte prüfen. Kinematik-Daten: Hersteller, Tests und Linkage-Analysen (Stand Dez. 2026), teils geschätzt.</p></div>`;
@@ -986,7 +1034,7 @@ const MAXK=4; // Faustregel: Setups für verschiedene Einsätze unterscheiden si
 function propose(b,base,o){
  base=withParts(b,base);
  const rows=[],notes=[];const kg=num(o.kg);const bkg=num(base&&base.gew);
- const bc={ein:einsOfSetup(base)||'tour',wet:(base&&base.bed)||'Trocken',sea:base&&base.datum?seasonOf(base.datum):'Sommer'};
+ const bc={ein:einsOfSetup(base)||'tour',wet:(base&&base.bed)||'Trocken',sea:(base&&(base.saison||(base.datum?seasonOf(base.datum):'')))||'Sommer'};
  const P1=PROF[o.ein]||PROF.tour,P0=PROF[bc.ein]||PROF.tour,same=P1===P0;
  const wet=(WETC[o.wet]||0)-(WETC[bc.wet]||0),cold=COLD[o.sea]-COLD[bc.sea],wD=(WETM[o.wet]||0)-(WETM[bc.wet]||0);
  const ebike=/e-?bike|e-mtb/i.test(b.typ||'');
@@ -1115,7 +1163,7 @@ function saveProposal(){
  f.querySelectorAll('.num input').forEach(i=>{const[g,k]=i.name.split('.');s[g]=s[g]||{};s[g][k]=i.value.trim()});
  const cats=[EINS_CAT[sugCtx.ein]];if(['Nass','Matsch'].includes(sugCtx.wet))cats.push('Nass/Matsch');
  const why=sugCtx.res.rows.filter(r=>r.why&&String(r.v)!==String(r.cur)).map(r=>`${r.label} (${r.g==='gabel'?'Gabel':r.g==='daempfer'?'Dämpfer':'Reifen'}): ${r.cur||'–'} → ${f.elements[r.g+'.'+r.k].value} – ${r.why}`);
- Object.assign(s,{id:uid(),name:`${sugCtx.trail} · ${sugCtx.wet}, ${sugCtx.sea}`,datum:today(),aktuell:true,stars:0,ort:sugCtx.trail,bed:sugCtx.wet,gew:sugCtx.kg||base.gew||'',cats,
+ Object.assign(s,{id:uid(),name:`${sugCtx.trail} · ${sugCtx.wet}, ${sugCtx.sea}`,datum:today(),saison:sugCtx.sea,aktuell:true,stars:0,ort:sugCtx.trail,bed:sugCtx.wet,gew:sugCtx.kg||base.gew||'',cats,
   notiz:['Vorschlag (Herstellerangaben + Anpassungen). Sag-Ziel: Gabel '+sugCtx.res.fsag+' %, Dämpfer '+sugCtx.res.dsag+' %.',...why].join('\n')});
  putSetup(b.id,s);S.sel=b.id;persistUI();closeSheet();render();toast('Setup gespeichert – unter «Setups»')}
 
@@ -1161,22 +1209,23 @@ function setupForm(bid,sid,copy){
  const b=bikeOf(bid);const list=b.setups||[];const src=sid?list.find(s=>s.id===sid):null;
  const base=!sid&&currentOf(b);
  const s=src?clone(src):withParts(b,base?{...clone(base),name:'',cats:[],stars:0,notiz:''}:{name:'',cats:[],stars:0,notiz:''});
- if(!sid){s.datum=today();s.aktuell=true}
+ if(!sid){s.datum=today();s.aktuell=true;s.saison=seasonOf()}
+ if(sid&&!s.saison&&s.datum)s.saison=seasonOf(s.datum);
  if(copy){s.name='Kopie von '+(s.name||'Setup');s.datum=today();s.aktuell=false}
  const editing=sid&&!copy;
  const places=[...new Set([...S.trails.map(t=>t.name),...S.bikes.flatMap(x=>(x.setups||[]).map(y=>y.ort).filter(Boolean)),...TDB.map(r=>r[0])].filter(Boolean))];
  let h=`<header><h2>${editing?'Setup bearbeiten':copy?'Setup kopieren':'Neues Setup'}</h2>${base?`<p>Vorausgefüllt mit «${esc(base.name)}» – ändere nur, was anders ist.</p>`:''}</header><form class="body" id="sf" data-b="${esc(bid)}" data-s="${editing?esc(sid):''}" autocomplete="off">
  <details class="acc" open><summary><b>Allgemein</b><span></span></summary><div class="in"><div class="fg">
   <label class="w">Name<input name="name" value="${esc(s.name)}" placeholder="z. B. Bikepark Lenzerheide"></label>
-  <label>Datum<input type="date" name="datum" value="${esc(s.datum)}"></label>
-  <label>Bike<select name="bike">${S.bikes.map(x=>opt(x.id,bid,bname(x))).join('')}</select></label>
+  <div class="lab w"><span>Jahreszeit</span><div class="tags" id="seas" style="gap:6px">${SEASONS.map(x=>`<button type="button" class="chip" data-act="ssea" data-v="${x}" aria-pressed="${s.saison===x}">${x}</button>`).join('')}</div><input type="hidden" name="saison" value="${esc(s.saison||'')}"></div>
+  <label class="w">Bike<select name="bike">${S.bikes.map(x=>opt(x.id,bid,bname(x))).join('')}</select></label>
   <label class="w">Ort / Trail<input name="ort" list="dl-ort" value="${esc(s.ort||'')}" placeholder="z. B. Lenzerheide"><datalist id="dl-ort">${places.map(p=>`<option value="${esc(p)}">`).join('')}</datalist></label>
   <label>Bedingungen<select name="bed"><option value="">–</option>${CONDS.map(c=>opt(c,s.bed||'')).join('')}</select></label>
   <div class="lab"><span>Fahrergewicht <span class="u">(kg, mit Ausrüstung)</span></span>${stepper('gew',s.gew||'',1,'Fahrergewicht')}</div>
   <label class="ck w"><input type="checkbox" name="aktuell"${s.aktuell?' checked':''}> Als aktuelles Setup markieren</label>
  </div>
  <p class="mut" style="margin:12px 0 6px;font-size:14px">Einsatzbereich</p>
- <div class="tags" id="cats" style="gap:6px">${allCats().map(c=>`<button type="button" class="chip" data-act="tcat" data-c="${esc(c)}" aria-pressed="${(s.cats||[]).includes(c)}">${esc(c)}</button>`).join('')}</div>
+ <div class="tags" id="cats" style="gap:6px">${allCats().map(c=>catChip(c,(s.cats||[]).includes(c))).join('')}</div>
  <div class="addcat"><input id="ncat" placeholder="Eigener Bereich" aria-label="Eigener Einsatzbereich"><button type="button" class="btn sm" data-act="addcat">Hinzufügen</button></div>
  <p class="mut" style="margin:12px 0 0;font-size:14px">Wie gut hat es funktioniert?</p>
  <div class="starin" id="starin" data-v="${+s.stars||0}">${[1,2,3,4,5].map(i=>`<button type="button" data-act="star" data-v="${i}" class="${i<=s.stars?'on':''}" aria-label="${i} Sterne">★</button>`).join('')}</div>
@@ -1197,8 +1246,9 @@ function saveSetupForm(){
  const f=$('sf');
  const fromB=f.dataset.b,sid=f.dataset.s,toB=f.bike.value;
  const old=sid?(bikeOf(fromB).setups||[]).find(s=>s.id===sid):null;
- const name=f.name.value.trim()||('Setup '+fmtD(f.datum.value||today()));
- const s={id:sid||uid(),name,datum:f.datum.value||today(),aktuell:f.aktuell.checked,notiz:f.notiz.value.trim(),stars:+$('starin').dataset.v||0,ort:f.ort.value.trim(),bed:f.bed.value,gew:f.gew.value.trim(),
+ const datum=old&&old.datum?old.datum:today(),saison=f.saison.value;
+ const name=f.name.value.trim()||('Setup '+(saison?saison+' ':'')+fmtD(datum));
+ const s={id:sid||uid(),name,datum,saison,aktuell:f.aktuell.checked,notiz:f.notiz.value.trim(),stars:+$('starin').dataset.v||0,ort:f.ort.value.trim(),bed:f.bed.value,gew:f.gew.value.trim(),
   cats:[...f.querySelectorAll('#cats [aria-pressed=true]')].map(b=>b.dataset.c)};
  G.forEach(g=>{s[g.k]={};g.f.forEach(x=>{s[g.k][x.k]=readField(f,g.k+'.'+x.k,x)})});
  if(old&&fromB!==toB){const fb=clone(bikeOf(fromB));fb.setups=fb.setups.filter(x=>x.id!==sid);const i=S.bikes.findIndex(x=>x.id===fb.id);S.bikes[i]=fb}
@@ -1245,10 +1295,9 @@ function bikeForm(bid){
   <label>Kennlinie <span class="u">(Hinterbau)</span><select name="kl"><option value="">–</option>${(k=>KLS.map(x=>opt(x,k&&!k.ht?k.kl:'')).join(''))(kinOf(b))}</select></label>
   <label>Progression <span class="u">(%)</span><input name="prog" inputmode="decimal" value="${esc((k=>k&&!k.ht&&k.prog!==''?k.prog:'')(kinOf(b)))}" placeholder="z. B. 25"></label>
   <div class="w" id="kinbox">${kinBox(b)}</div>
-  <label class="w">Foto (optional)<input type="file" name="foto" accept="image/*"></label>
+  <div class="lab w">Foto (optional)<div class="fbox"><div class="ph" id="fprev" ${b.foto&&/^data:image\//.test(b.foto)?`style="background-image:url('${b.foto.replace(/'/g,'')}')"`:''}>${b.foto?'':'📷'}</div><div class="fbtn"><label class="btn sm">${b.foto?'Anderes Foto wählen':'Foto wählen'}<input type="file" name="foto" accept="image/*" class="vh"></label><button type="button" class="btn sm" data-act="fotodel"${b.foto?'':' hidden'}>Foto entfernen</button></div></div><input type="hidden" name="fotodata" value=""><span id="fhint" class="mut" style="font-size:13px"></span></div>
  </div><p class="hint" id="bhint"></p>
- ${bid&&b.foto?'<p class="mut" style="font-size:14px">Ein Foto ist gespeichert. Neues Foto wählen, um es zu ersetzen.</p>':''}
- <h3 class="rg">Komponenten</h3><p class="mut" style="font-size:13px;margin:0 2px">Gilt für alle neuen Setups dieses Bikes. Änderst du ein Teil, wird es auch ins aktuelle Setup übernommen.</p>
+  <h3 class="rg">Komponenten</h3><p class="mut" style="font-size:13px;margin:0 2px">Gilt für alle neuen Setups dieses Bikes. Änderst du ein Teil, wird es auch ins aktuelle Setup übernommen.</p>
  ${G.filter(g=>PARTS[g.k]).map(g=>{const ts=b.teile||{};return `<details class="acc"><summary><b>${esc(g.t)}</b><span>${esc(summary(g,ts))}</span></summary><div class="in"><div class="fg">${g.f.filter(x=>PARTS[g.k].includes(x.k)).map(x=>fieldHtml(g,x,ts)).join('')}${g.k!=='reifen'?`<div class="w" id="fe-${g.k}" style="display:flex;flex-direction:column;gap:10px">${feSelHtml(g.k,ts[g.k],b.jahr)}${feBox(feOf(ts,g.k,b),num(lastGew(bid?b:null)))}</div>`:''}</div></div></details>`}).join('')}
  </form><footer>${bid?'<button class="btn dng" data-act="delbike" style="flex:0 0 auto">Löschen</button>':''}<button class="btn" data-act="close">Abbrechen</button><button class="btn pri" data-act="savebike">Speichern</button></footer>`);
 }
@@ -1259,39 +1308,103 @@ function fillModel(){
  const kc=(KIN[m]||[]).find(x=>x[0]===mo);f.kl.value=kc?kc[2]:'';f.prog.value=kc&&kc[3]!==''?kc[3]:'';kinRefresh();
  $('bhint').textContent='Werte vom Hersteller übernommen – bitte kurz prüfen.';
 }
-function shrink(file){return new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);img.onload=()=>{const m=480,r=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.72))};img.onerror=rej;img.src=u})}
+function shrink(file){
+ const draw=(src,w,h)=>{const m=640,r=Math.min(1,m/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*r));c.height=Math.max(1,Math.round(h*r));c.getContext('2d').drawImage(src,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.75);if(!/^data:image\/jpeg/.test(d))throw new Error('canvas');return d};
+ const viaImg=url=>new Promise((res,rej)=>{const img=new Image();img.onload=()=>{try{res(draw(img,img.naturalWidth||img.width,img.naturalHeight||img.height))}catch(e){rej(e)}};img.onerror=rej;img.src=url});
+ const viaReader=()=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>viaImg(fr.result).then(res,rej);fr.onerror=rej;fr.readAsDataURL(file)});
+ const viaBitmap=async()=>{if(!window.createImageBitmap)throw 0;const bm=await createImageBitmap(file,{imageOrientation:'from-image'});try{return draw(bm,bm.width,bm.height)}finally{bm.close&&bm.close()}};
+ return viaBitmap().catch(()=>{const u=URL.createObjectURL(file);return viaImg(u).finally(()=>URL.revokeObjectURL(u))}).catch(viaReader)}
+async function pickFoto(inp){const f=inp.form,file=inp.files&&inp.files[0];if(!file)return;const h=$('fhint');h.textContent='Foto wird geladen …';
+ try{const d=await shrink(file);if(!$('bf'))return;f.fotodata.value=d;const p=$('fprev');p.style.backgroundImage=`url('${d}')`;p.textContent='';f.querySelector('[data-act=fotodel]').hidden=false;h.textContent='Foto übernommen – mit «Speichern» sichern.'}
+ catch(e){if(!$('bf'))return;h.textContent=/hei[cf]/i.test(file.type+file.name)?'Dieses Format (HEIC) kann der Browser nicht lesen. Bitte als JPG speichern oder einen Screenshot verwenden.':'Foto konnte nicht gelesen werden. Bitte ein anderes Bild (JPG oder PNG) versuchen.'}
+ inp.value=''}
 async function saveBikeForm(){
  const f=$('bf');const marke=f.marke.value,modell=readField(f,'modell',{t:'p'});
  const name=f.name.value.trim()||[marke==='Andere'?'':marke,modell].filter(Boolean).join(' ');
  if(!name){f.name.focus();f.name.placeholder='Bitte Marke/Modell oder Namen angeben';return}
- const bid=f.dataset.b;const b=bid?clone(bikeOf(bid)):{id:uid(),setups:[],order:S.bikes.length,foto:'',service:DEF_SVC.map(([n,m])=>({id:uid(),name:n,last:'',mon:m}))};
+ const bid=f.dataset.b;const b=bid?clone(bikeOf(bid)):{id:uid(),setups:[],order:S.bikes.length,foto:'',service:defSvc(),svcExt:1};
  Object.assign(b,{marke,modell,name,typ:f.typ.value,jahr:f.jahr.value.trim(),fwv:f.fwv.value.trim(),fwh:f.fwh.value.trim(),rad:f.rad.value,hub:f.hub.value.trim(),kl:f.kl.value,prog:f.prog.value.trim().replace(',','.')});
  {const c=kinCat(b);if(c){if(b.kl===c[2])b.kl='';if(b.prog!==''&&num(b.prog)===num(c[3]))b.prog=''}}
  const tl={};G.filter(g=>PARTS[g.k]).forEach(g=>{tl[g.k]={};g.f.filter(x=>PARTS[g.k].includes(x.k)).forEach(x=>{const v=readField(f,g.k+'.'+x.k,x);if(v!=='')tl[g.k][x.k]=v})});
  ['gabel','daempfer'].forEach(g=>{const e=f.elements[g+'.fe'];if(e&&e.value)tl[g].fe=e.value});
  const chg=!sameParts(b.teile,tl);b.teile=tl;
  if(chg){const c=currentOf(b);if(c)for(const g in PARTS){c[g]=c[g]||{};PARTS[g].forEach(k=>{c[g][k]=tl[g][k]||''})}}
- const file=f.foto.files[0];if(file){try{b.foto=await shrink(file)}catch{toast('Foto konnte nicht gelesen werden')}}
+ const fd=f.fotodata.value;if(fd==='__del')b.foto='';else if(fd)b.foto=fd;
  saveBike(b);S.sel=b.id;persistUI();closeSheet();render();toast(bid?'Bike gespeichert':'Bike angelegt');
+}
+
+/* ---------- Fahrten ---------- */
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function viewRides(){
+ if(!S.bikes.length)return starterHtml();
+ if(S.rsel!=='all'&&!bikeOf(S.rsel))S.rsel='all';
+ const yr=today().slice(0,4);
+ let h=`<div class="rsum">${S.bikes.map(b=>{const rs=S.rides.filter(r=>r.bike===b.id);const tot=rs.reduce((a,r)=>a+(+r.min||0),0),y=rs.filter(r=>String(r.datum).startsWith(yr)).reduce((a,r)=>a+(+r.min||0),0);
+  return `<div><span class="n">${esc(bname(b))}</span><b>${fmtH(tot/60)} h</b>${rs.length} ${rs.length===1?'Fahrt':'Fahrten'} · ${yr}: ${fmtH(y/60)} h</div>`}).join('')}</div>`;
+ h+=`<div class="filters" role="group" aria-label="Bike wählen"><button class="chip" data-act="rsel" data-id="all" aria-pressed="${S.rsel==='all'}">Alle</button>${S.bikes.map(b=>`<button class="chip" data-act="rsel" data-id="${esc(b.id)}" aria-pressed="${S.rsel===b.id}">${esc(bname(b))}</button>`).join('')}</div>`;
+ const list=S.rides.filter(r=>S.rsel==='all'||r.bike===S.rsel).sort((x,y)=>String(y.datum).localeCompare(String(x.datum))||(y.ts||0)-(x.ts||0));
+ if(!list.length)return h+`<div class="empty"><h2>Noch keine Fahrten</h2><p class="mut">Tippe unten rechts auf <b>+</b> und trag ein, wann und wie lange du gefahren bist. Die Stunden zählen automatisch beim Service mit.</p><div class="acts"><button class="btn pri" data-act="rnew">Fahrt eintragen</button></div></div>`;
+ let cur='';
+ list.forEach(r=>{const mk=String(r.datum).slice(0,7);
+  if(mk!==cur){cur=mk;const[y,m]=mk.split('-');const sum=list.filter(x=>String(x.datum).startsWith(mk)).reduce((a,x)=>a+(+x.min||0),0);h+=`<div class="rm">${esc((MON[+m-1]||'')+' '+y)} · ${fmtDur(sum)}</div>`}
+  const b=bikeOf(r.bike),su=b&&(b.setups||[]).find(x=>x.id===r.setup);const d=String(r.datum).split('-');
+  const sub=[S.rsel==='all'?(b?bname(b):'Gelöschtes Bike'):'',su?'Setup: '+(su.name||'Setup'):''].filter(Boolean).join(' · ');
+  h+=`<button class="ri" data-act="redit" data-id="${esc(r.id)}"><span class="dt">${esc(d[2]||'')}<small>${esc((MON[+d[1]-1]||'').slice(0,3))}</small></span><span class="tx"><b>${esc(r.ort||'Fahrt')}</b>${sub?`<small>${esc(sub)}</small>`:''}${r.notiz?`<small>${esc(r.notiz)}</small>`:''}</span><span class="du">${esc(fmtDur(r.min))}</span></button>`});
+ return h;
+}
+function rideSetupOpts(bid,cur){const b=bikeOf(bid);return `<option value="">–</option>`+(b?ordered(b).reverse().map(x=>`<option value="${esc(x.id)}"${x.id===cur?' selected':''}>${esc((x.name||'Setup')+(x.aktuell?' (aktuell)':''))}</option>`).join(''):'')}
+function rideForm(id){
+ if(!S.bikes.length){bikeForm(null);return}
+ const old=id?S.rides.find(x=>x.id===id):null;
+ const bid=old?old.bike:(S.rsel!=='all'&&bikeOf(S.rsel)?S.rsel:S.sel!=='all'&&bikeOf(S.sel)?S.sel:S.bikes[0].id);
+ const r=old||{bike:bid,datum:today(),min:'',ort:'',setup:(currentOf(bikeOf(bid))||{}).id||'',notiz:''};
+ const hh=r.min!==''?Math.floor(+r.min/60):'',mm=r.min!==''?Math.round(+r.min%60):0;
+ const places=[...new Set([...S.trails.map(t=>t.name),...S.rides.map(x=>x.ort),...S.bikes.flatMap(x=>(x.setups||[]).map(y=>y.ort)),...TDB.map(x=>x[0])].filter(Boolean))];
+ openSheet(`<header><h2>${old?'Fahrt bearbeiten':'Fahrt eintragen'}</h2><p>Die Dauer zählt beim Service des Bikes mit.</p></header><form class="body" id="rf" data-id="${old?esc(old.id):''}" autocomplete="off"><div class="fg" style="margin-top:8px">
+  <label>Bike<select name="bike">${S.bikes.map(x=>opt(x.id,r.bike,bname(x))).join('')}${bikeOf(r.bike)?'':opt(r.bike,r.bike,'Gelöschtes Bike')}</select></label>
+  <label>Datum<input type="date" name="datum" value="${esc(r.datum)}" max="${today()}"></label>
+  <div class="lab w"><span>Dauer</span><div class="fg" style="margin:0"><label>Stunden<input name="hh" inputmode="numeric" value="${esc(hh)}" placeholder="0"></label><label>Minuten<select name="mm">${[0,15,30,45].concat([0,15,30,45].includes(mm)?[]:[mm]).map(x=>opt(String(x),String(mm),x+' min')).join('')}</select></label></div>
+   <div class="durq">${[1,1.5,2,3,4,5].map(x=>`<button type="button" class="chip" data-act="rdur" data-v="${x*60}">${String(x).replace('.5',',5')} h</button>`).join('')}</div></div>
+  <label class="w">Trail / Ort<input name="ort" list="dl-rort" value="${esc(r.ort||'')}" placeholder="z. B. Hometrail"><datalist id="dl-rort">${places.map(p=>`<option value="${esc(p)}">`).join('')}</datalist></label>
+  <label class="w">Setup<select name="setup">${rideSetupOpts(r.bike,r.setup)}</select></label>
+  <label class="w">Notiz<textarea name="notiz" placeholder="z. B. Gabel zu weich, Bremse quietscht">${esc(r.notiz||'')}</textarea></label>
+ </div><p class="hint" id="rhint"></p></form><footer>${old?'<button class="btn dng" data-act="rdel" style="flex:0 0 auto">Löschen</button>':''}<button class="btn" data-act="close">Abbrechen</button><button class="btn pri" data-act="rsave">Speichern</button></footer>`);
+}
+function saveRide(){
+ const f=$('rf'),id=f.dataset.id,old=id?S.rides.find(x=>x.id===id):null;
+ const h=num(f.hh.value),m=+f.mm.value||0,min=Math.round((isFinite(h)?h:0)*60+m);
+ if(!(min>0)){$('rhint').textContent='Bitte die Dauer angeben.';f.hh.focus();return}
+ const r={id:old?old.id:uid(),ts:old&&old.ts?old.ts:Date.now(),bike:f.bike.value,datum:f.datum.value||today(),min,ort:f.ort.value.trim(),setup:f.setup.value,notiz:f.notiz.value.trim()};
+ if(old)S.rides[S.rides.indexOf(old)]=r;else S.rides.push(r);
+ persist();closeSheet();if(S.view!=='rides'){S.view='rides';persistUI()}render();
+ const b=bikeOf(r.bike),due=b?dueList([b]):[];
+ toast(due.length?`Fahrt gespeichert · ${due[0][1].name}: ${due[0][2].c==='over'?'fällig':'bald fällig'}`:old?'Fahrt gespeichert':`${fmtDur(min)} eingetragen`);
+}
+function rcsv(){
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=[['Datum','Bike','Dauer (h)','Dauer (min)','Trail/Ort','Setup','Notiz'].map(q).join(';')];
+ [...S.rides].sort((a,b)=>String(a.datum).localeCompare(String(b.datum))).forEach(r=>{const b=bikeOf(r.bike),su=b&&(b.setups||[]).find(x=>x.id===r.setup);rows.push([fmtD(r.datum),b?bname(b):'',String(+(r.min/60).toFixed(2)).replace('.',','),r.min,r.ort,su?su.name:'',r.notiz].map(q).join(';'))});
+ return '﻿'+rows.join('\r\n');
 }
 
 /* ---------- Service ---------- */
 function svcForm(bid){
  const b=bikeOf(bid);const it=b.service||[];
- openSheet(`<header><h2>Service · ${esc(bname(b))}</h2><p>Trag ein, wann du etwas gemacht hast. Die App zeigt an, wann es wieder fällig ist.</p></header><div class="body" id="svf" data-b="${esc(bid)}">
- ${it.map(x=>{const st=svcState(x);return `<div class="srow" data-id="${esc(x.id)}"><div><div class="n">${esc(x.name)}</div><div class="d" style="color:${st.c==='over'?'var(--warn)':st.c==='soon'?'var(--warn)':'var(--mut)'}">${esc(st.t)}</div></div><button class="btn sm pri" data-act="svcdone" data-id="${esc(x.id)}">Heute erledigt</button>
-  <div class="f"><label>Zuletzt<input type="date" data-k="last" value="${esc(x.last)}"></label><label>Alle … Monate<input inputmode="numeric" data-k="mon" value="${esc(x.mon)}"></label><button class="btn sm dng" data-act="svcdel" data-id="${esc(x.id)}" aria-label="Entfernen">✕</button></div></div>`}).join('')}
- <div class="addcat" style="margin-top:14px"><input id="nsvc" placeholder="Neuer Punkt, z. B. Lager prüfen"><button class="btn sm" data-act="svcadd">Hinzufügen</button></div>
+ openSheet(`<header><h2>Service · ${esc(bname(b))}</h2><p>Trag ein, wann du etwas gemacht hast. Pro Punkt zählen Monate, Fahrstunden oder beides (alle … Monate / alle … Stunden) – ein leeres Feld zählt nicht. Die Stunden kommen aus dem Tab «Fahrten». Gefahren total: <b>${fmtH(rideMinSince(b.id)/60)} h</b></p></header><div class="body" id="svf" data-b="${esc(bid)}">
+ ${SVC_GRPS.map(g=>{const gi=it.filter(x=>svcGrp(x)===g);return gi.length?`<h3 class="sg">${g}</h3>`+gi.map(x=>{const st=svcState(x,b);return `<div class="srow ${st.c}" data-id="${esc(x.id)}"><div><div class="n">${esc(x.name)}</div><div class="d" style="color:${st.c==='over'?'var(--warn)':st.c==='soon'?'var(--warn)':'var(--mut)'}">${esc(st.t)}</div>${svcBar(st)}</div><button class="btn sm pri" data-act="svcdone" data-id="${esc(x.id)}">Heute erledigt</button>
+  <div class="f"><label>Zuletzt<input type="date" data-k="last" value="${esc(x.last)}"></label><label>Monate<input inputmode="numeric" data-k="mon" value="${esc(x.mon??'')}" placeholder="–"></label><label>Stunden<input inputmode="numeric" data-k="std" value="${esc(x.std??'')}" placeholder="–"></label><button class="btn sm dng" data-act="svcdel" data-id="${esc(x.id)}" aria-label="Entfernen">✕</button></div></div>`}).join(''):''}).join('')}
+ ${(m=>m.length?`<h3 class="sg">Standard-Teile wieder hinzufügen</h3><div class="tags" style="gap:6px;margin-top:8px">${m.map(([g,n])=>`<button type="button" class="chip" data-act="svcre" data-n="${esc(n)}" data-g="${g}">+ ${esc(n)}</button>`).join('')}</div>`:'')(SVC_DEF.flatMap(([g,ns])=>ns.map(n=>[g,n])).filter(([,n])=>!it.some(x=>String(x.name).toLowerCase()===n.toLowerCase()||(n==='Kette'&&/^kette(\s|$|-|\/)/i.test(x.name)))))}
+ <h3 class="sg">Eigener Punkt</h3><div class="sadd" style="margin-top:8px"><input id="nsvc" placeholder="Neuer Punkt, z. B. Bremsbeläge"><select id="nsvg" aria-label="Gruppe">${SVC_GRPS.map(g=>`<option>${g}</option>`).join('')}</select><button class="btn sm" data-act="svcadd">Hinzufügen</button></div>
  </div><footer><button class="btn pri" data-act="svcsave">Fertig</button></footer>`);
 }
 function svcCollect(){const box=$('svf');const b=clone(bikeOf(box.dataset.b));
- box.querySelectorAll('.srow').forEach(r=>{const x=(b.service||[]).find(y=>y.id===r.dataset.id);if(!x)return;x.last=r.querySelector('[data-k=last]').value;x.mon=+r.querySelector('[data-k=mon]').value||x.mon});return b}
+ box.querySelectorAll('.srow').forEach(r=>{const x=(b.service||[]).find(y=>y.id===r.dataset.id);if(!x)return;const nl=r.querySelector('[data-k=last]').value;if(nl!==x.last){x.last=nl;delete x.lastTs}const iv=k=>{const v=num(r.querySelector(`[data-k=${k}]`).value);return v>0?v:''};x.mon=iv('mon');x.std=iv('std')});return b}
 
 /* ---------- Export ---------- */
 function csv(){
- const head=['Bike','Setup','Datum','Aktuell','Ort','Bedingungen','Gewicht (kg)','Einsatzbereiche','Bewertung','Notiz'];G.forEach(g=>g.f.forEach(({l,u})=>head.push(g.t+' '+l+(u?' ('+u+')':''))));
+ const head=['Bike','Setup','Datum','Jahreszeit','Aktuell','Ort','Bedingungen','Gewicht (kg)','Einsatzbereiche','Bewertung','Notiz'];G.forEach(g=>g.f.forEach(({l,u})=>head.push(g.t+' '+l+(u?' ('+u+')':''))));
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[head.map(q).join(';')];
- S.bikes.forEach(b=>ordered(b).forEach(s=>{const r=[bname(b),s.name,fmtD(s.datum),s.aktuell?'Ja':'',s.ort,s.bed,s.gew,(s.cats||[]).join(', '),s.stars||'',s.notiz];G.forEach(g=>g.f.forEach(({k})=>r.push(val(s,g.k,k))));rows.push(r.map(q).join(';'))}));
+ S.bikes.forEach(b=>ordered(b).forEach(s=>{const r=[bname(b),s.name,fmtD(s.datum),s.saison||'',s.aktuell?'Ja':'',s.ort,s.bed,s.gew,(s.cats||[]).join(', '),s.stars||'',s.notiz];G.forEach(g=>g.f.forEach(({k})=>r.push(val(s,g.k,k))));rows.push(r.map(q).join(';'))}));
  return '﻿'+rows.join('\r\n');
 }
 function tcsv(){
@@ -1301,7 +1414,7 @@ function tcsv(){
  [...S.trails].sort((a,b)=>a.name.localeCompare(b.name,'de')).forEach(t=>rows.push([t.name,t.ort,t.kanton,t.typ,t.schw,t.km,t.hm,t.lat,t.lon,t.acc,hasLoc(t)?mapsUrl(t):'',t.notiz,fmtD(t.datum)].map(q).join(';')));
  return '﻿'+rows.join('\r\n');
 }
-function backup(){return JSON.stringify({app:'setup-buch',v:2,datum:today(),bikes:S.bikes,cats:S.cats,trails:S.trails},null,1)}
+function backup(){return JSON.stringify({app:'setup-buch',v:3,datum:today(),bikes:S.bikes,cats:S.cats,trails:S.trails,rides:S.rides},null,1)}
 async function give(name,data){
  const type=name.endsWith('.csv')?'text/csv':'application/json';
  const file=new File([data],name,{type});
@@ -1321,11 +1434,11 @@ document.addEventListener('click',async e=>{
  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,B=t.dataset.b,Sd=t.dataset.s;
  if(a==='view'){S.view=t.dataset.v;persistUI();render();window.scrollTo({top:0})}
  else if(a==='sel'){S.sel=t.dataset.id;S.filter='';persistUI();render();window.scrollTo({top:0})}
- else if(a==='fab'){if(S.view==='trails')trailForm(null);else if(S.view==='bikes')bikeForm(null);else setupForm(S.sel!=='all'?S.sel:(S.bikes[0]||{}).id,null,false)}
+ else if(a==='fab'){if(S.view==='rides')rideForm(null);else if(S.view==='trails')trailForm(null);else if(S.view==='bikes')bikeForm(null);else setupForm(S.sel!=='all'?S.sel:(S.bikes[0]||{}).id,null,false)}
  else if(a==='newbike')bikeForm(null);
  else if(a==='editbike')bikeForm(B);
  else if(a==='gobike'){S.sel=B;S.view='setups';persistUI();render();window.scrollTo({top:0})}
- else if(a==='starter'){STARTER.forEach(([m,mo],i)=>{const row=(BIKES[m]||[]).find(x=>x[0]===mo)||[mo,m==='Flyer'?'E-Bike':'','','',''];S.bikes.push({id:uid(),marke:m,modell:mo,name:[m,mo].filter(Boolean).join(' '),typ:row[1],jahr:'',fwv:row[2],fwh:row[3],rad:row[4],hub:'',foto:'',order:i,setups:[],service:DEF_SVC.map(([n,mm])=>({id:uid(),name:n,last:'',mon:mm}))})});
+ else if(a==='starter'){STARTER.forEach(([m,mo],i)=>{const row=(BIKES[m]||[]).find(x=>x[0]===mo)||[mo,m==='Flyer'?'E-Bike':'','','',''];S.bikes.push({id:uid(),marke:m,modell:mo,name:[m,mo].filter(Boolean).join(' '),typ:row[1],jahr:'',fwv:row[2],fwh:row[3],rad:row[4],hub:'',foto:'',order:i,setups:[],service:defSvc(),svcExt:1})});
   persist();S.sel=S.bikes[0].id;S.view='bikes';persistUI();render();toast('4 Bikes angelegt – prüf die Daten unter «Bearbeiten»')}
  else if(a==='edit')setupForm(B,Sd,false);
  else if(a==='qa')qaForm(B,Sd);
@@ -1346,7 +1459,10 @@ document.addEventListener('click',async e=>{
  else if(a==='delbike'){const id=$('bf').dataset.b;const b=bikeOf(id);confirmBox('Bike löschen?',`«${bname(b)}» und alle ${(b.setups||[]).length} Setups werden gelöscht.`,'Löschen',()=>{const old=clone(b);delBike(id);toast('Bike gelöscht',()=>{saveBike(old);S.sel=old.id;render()})})}
  else if(a==='tcat')t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true');
  else if(a==='addcat'){const i=$('ncat');const c=i.value.trim();if(!c)return;if(!allCats().includes(c)){S.cats.push(c);persist()}
-  let btn=[...$('cats').children].find(x=>x.dataset.c===c);if(!btn){btn=document.createElement('button');btn.type='button';btn.className='chip';btn.dataset.act='tcat';btn.dataset.c=c;btn.textContent=c;$('cats').append(btn)}btn.setAttribute('aria-pressed','true');i.value=''}
+  let btn=[...$('cats').querySelectorAll('[data-act=tcat]')].find(x=>x.dataset.c===c);if(!btn){$('cats').insertAdjacentHTML('beforeend',catChip(c,true));btn=[...$('cats').querySelectorAll('[data-act=tcat]')].find(x=>x.dataset.c===c)}btn.setAttribute('aria-pressed','true');i.value=''}
+ else if(a==='fotodel'){const f=$('bf');f.fotodata.value='__del';const p=$('fprev');p.style.backgroundImage='';p.textContent='📷';t.hidden=true;$('fhint').textContent='Foto wird beim Speichern entfernt.'}
+ else if(a==='rmcat'){const c=t.dataset.c,w=t.closest('.cw'),box=$('cats'),idx=S.cats.indexOf(c),was=w&&w.querySelector('[data-act=tcat]').getAttribute('aria-pressed')==='true',nx=w&&w.nextSibling;S.cats=S.cats.filter(x=>x!==c);if(S.filter===c)S.filter='';persist();if(w)w.remove();
+  toast(`«${c}» gelöscht`,()=>{if(!S.cats.includes(c)){S.cats.splice(idx<0?S.cats.length:idx,0,c);persist()}if(box&&box.isConnected&&!box.querySelector(`[data-cw="${CSS.escape(c)}"]`)){const tmp=document.createElement('div');tmp.innerHTML=catChip(c,was);box.insertBefore(tmp.firstChild,nx&&nx.parentNode===box?nx:null)}else if(!box||!box.isConnected)render()})}
  else if(a==='delcat'){S.cats=S.cats.filter(c=>c!==t.dataset.c);if(S.filter===t.dataset.c)S.filter='';saveCats()}
  else if(a==='star'){const w=$('starin');const v=+t.dataset.v===+w.dataset.v?0:+t.dataset.v;w.dataset.v=v;[...w.children].forEach((x,i)=>x.classList.toggle('on',i<v))}
  else if(a==='step'){const i=t.parentElement.querySelector('input');const st=+i.dataset.s||1;const cur=num(i.value);if(!isFinite(cur)&&+t.dataset.d<0)return;i.value=fnum(Math.max(/\.(lsc|hsc)$/.test(i.name)?-30:0,(isFinite(cur)?cur:0)+st*(+t.dataset.d)));i.dispatchEvent(new Event('input',{bubbles:true}))}
@@ -1355,9 +1471,10 @@ document.addEventListener('click',async e=>{
  else if(a==='sym')symSheet(B);
  else if(a==='symx')symDetail(B,+t.dataset.i);
  else if(a==='symqa'){const s=FE.abstimmung.symptome[+t.dataset.i],c=currentOf(bikeOf(B));closeSheet();if(!c){toast('Erfasse zuerst ein Setup');return}qaForm(B,c.id,{name:'Fix: '+cut(s.symptom,32),notiz:'Problem: '+s.symptom+'\nMassnahme: '+s.massnahme})}
- else if(a==='svcdone'){const b=svcCollect();const x=b.service.find(y=>y.id===t.dataset.id);x.last=today();saveBike(b);svcForm(b.id);toast(x.name+' erledigt')}
+ else if(a==='svcdone'){const b=svcCollect();const x=b.service.find(y=>y.id===t.dataset.id);x.last=today();x.lastTs=Date.now();saveBike(b);svcForm(b.id);toast(x.name+' erledigt')}
  else if(a==='svcdel'){const b=svcCollect();b.service=b.service.filter(y=>y.id!==t.dataset.id);saveBike(b);svcForm(b.id)}
- else if(a==='svcadd'){const n=$('nsvc').value.trim();if(!n)return;const b=svcCollect();b.service=b.service||[];b.service.push({id:uid(),name:n,last:'',mon:12});saveBike(b);svcForm(b.id)}
+ else if(a==='svcadd'){const n=$('nsvc').value.trim();if(!n)return;const b=svcCollect();b.service=b.service||[];b.service.push({id:uid(),name:n,last:'',mon:'',std:'',grp:$('nsvg').value});saveBike(b);svcForm(b.id)}
+ else if(a==='svcre'){const b=svcCollect();b.service=b.service||[];b.service.push({id:uid(),name:t.dataset.n,last:'',mon:'',std:'',grp:t.dataset.g});saveBike(b);svcForm(b.id);toast(t.dataset.n+' wieder hinzugefügt')}
  else if(a==='svcsave'){saveBike(svcCollect());closeSheet()}
  else if(a==='tm'){S.tm=t.dataset.v;persistUI();renderMain();window.scrollTo({top:0})}
  else if(a==='tmine')trailSheet(S.trails.find(x=>x.id===t.dataset.id));
@@ -1376,6 +1493,14 @@ document.addEventListener('click',async e=>{
  else if(a==='pcalc')showProposal();
  else if(a==='pback'){const{trail,ein,...c}=sugCtx;suggestForm(trail,ein,{...c,ein})}
  else if(a==='psave')saveProposal();
+ else if(a==='rcsv')give('fahrten-'+today()+'.csv',rcsv());
+ else if(a==='rsel'){S.rsel=t.dataset.id;renderMain()}
+ else if(a==='rnew')rideForm(null);
+ else if(a==='redit')rideForm(t.dataset.id);
+ else if(a==='rsave')saveRide();
+ else if(a==='rdur'){const f=$('rf'),v=+t.dataset.v;f.hh.value=Math.floor(v/60);f.mm.value=String(v%60);$('rhint').textContent=''}
+ else if(a==='rdel'){const id=$('rf').dataset.id,i=S.rides.findIndex(x=>x.id===id),old=S.rides[i];if(i<0)return;S.rides.splice(i,1);persist();closeSheet();render();toast('Fahrt gelöscht',()=>{S.rides.splice(Math.min(i,S.rides.length),0,old);persist();render()})}
+ else if(a==='ssea'){const f=$('sf'),on=t.getAttribute('aria-pressed')==='true';$('seas').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',!on&&x===t));f.saison.value=on?'':t.dataset.v}
  else if(a==='tcsv')give('meine-trails-'+today()+'.csv',tcsv());
  else if(a==='csv')give('setup-buch-'+today()+'.csv',csv());
  else if(a==='json')give('setup-buch-backup-'+today()+'.json',backup());
@@ -1383,6 +1508,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('change',e=>{
  const t=e.target;
+ if(t.form&&t.form.id==='bf'&&t.name==='foto'){pickFoto(t);return}
  if(t.dataset.cmp){S['cmp'+t.dataset.cmp]=t.value;renderMain();return}
  if(t.dataset.hk){const g=G.find(x=>x.k===t.dataset.g);g.f.filter(f=>f.h===t.dataset.hk).forEach(f=>{const id='f-'+g.k+'-'+f.k;
   if(f.t==='p')$(id).innerHTML=prodHtml(plist(f.cat,t.value),'',g.k+'.'+f.k,'Modell eintippen');
@@ -1392,6 +1518,7 @@ document.addEventListener('change',e=>{
  if(t.dataset.other){const o=t.form.elements[t.dataset.other];o.hidden=t.value!=='__o';if(!o.hidden)o.focus()}
  if(t.form&&t.form.id==='bf'&&t.name==='modell')fillModel();
  if(t.form&&t.form.id==='sf'&&t.name==='bike')updateHints();
+ if(t.form&&t.form.id==='rf'&&t.name==='bike')t.form.setup.innerHTML=rideSetupOpts(t.value,(currentOf(bikeOf(t.value))||{}).id||'');
  if(t.form&&(t.form.id==='bf'||t.form.id==='sf')&&/^(gabel|daempfer)\.|^(jahr|bike)$/.test(t.name))feRefresh(t.form);
 });
 document.addEventListener('input',e=>{const t=e.target;
@@ -1405,13 +1532,15 @@ document.addEventListener('input',e=>{const t=e.target;
 });
 $('tbtn').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').hidden=true;f&&f()});
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closeSheet();if(e.key==='Enter'&&e.target.id==='tq'){e.preventDefault();e.target.blur()}if(e.key==='Enter'&&e.target.id==='ncat'){e.preventDefault();e.target.nextElementSibling.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.form&&e.target.form.id==='rf'&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur()}if(e.key==='Escape'&&!$('ov').hidden)closeSheet();if(e.key==='Enter'&&e.target.id==='tq'){e.preventDefault();e.target.blur()}if(e.key==='Enter'&&e.target.id==='nsvc'){e.preventDefault();document.querySelector('[data-act=svcadd]').click()}if(e.key==='Enter'&&e.target.id==='ncat'){e.preventDefault();e.target.nextElementSibling.click()}});
 document.addEventListener('submit',e=>e.preventDefault());
 $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const d=JSON.parse(await f.text());if(!Array.isArray(d.bikes))throw 0;
-  confirmBox('Backup einlesen?',`${d.bikes.length} Bikes${Array.isArray(d.trails)&&d.trails.length?' und '+d.trails.length+' Trails':''} aus dem Backup vom ${fmtD(d.datum)||'?'} werden übernommen. Bikes, die schon da sind, werden ersetzt.`,'Einlesen',()=>{
-   d.bikes.forEach(b=>{if(!b||typeof b.id!=='string')return;const nb={...b,setups:Array.isArray(b.setups)?b.setups:[],service:Array.isArray(b.service)?b.service:DEF_SVC.map(([n,m])=>({id:uid(),name:n,last:'',mon:m}))};const i=S.bikes.findIndex(x=>x.id===nb.id);if(i<0)S.bikes.push(nb);else S.bikes[i]=nb});
+  confirmBox('Backup einlesen?',`${d.bikes.length} Bikes${Array.isArray(d.trails)&&d.trails.length?', '+d.trails.length+' Trails':''}${Array.isArray(d.rides)&&d.rides.length?', '+d.rides.length+' Fahrten':''} aus dem Backup vom ${fmtD(d.datum)||'?'} werden übernommen. Bikes, die schon da sind, werden ersetzt.`,'Einlesen',()=>{
+   d.bikes.forEach(b=>{if(!b||typeof b.id!=='string')return;const nb={...b,setups:Array.isArray(b.setups)?b.setups:[],service:Array.isArray(b.service)?b.service:defSvc()};const i=S.bikes.findIndex(x=>x.id===nb.id);if(i<0)S.bikes.push(nb);else S.bikes[i]=nb});
    if(Array.isArray(d.trails))d.trails.forEach(t=>{if(!t||typeof t.id!=='string'||!t.name)return;const i=S.trails.findIndex(x=>x.id===t.id);if(i<0)S.trails.push(t);else S.trails[i]=t});
+   S.bikes.forEach(extSvc);
+   if(Array.isArray(d.rides))d.rides.forEach(r=>{if(!r||typeof r.id!=='string'||!r.bike)return;const i=S.rides.findIndex(x=>x.id===r.id);if(i<0)S.rides.push(r);else S.rides[i]=r});
    if(Array.isArray(d.cats))d.cats.forEach(c=>{if(typeof c==='string'&&!allCats().includes(c))S.cats.push(c)});
    persist();if(S.sel==='all'&&S.bikes[0])S.sel=S.bikes[0].id;persistUI();render();toast('Backup eingelesen')})}
  catch{toast('Das ist keine gültige Backup-Datei')}});
